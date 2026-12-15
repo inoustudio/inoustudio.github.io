@@ -39,20 +39,18 @@ module InouGallery
     while i < items.size
       it = items[i]
       if it['r'] < 1
-        group = [it]
-        j = i + 1
-        while j < items.size && items[j]['r'] < 1 && group.size < 3
-          group << items[j]; j += 1
-        end
-        if group.size < 3 && j < items.size
-          group << items[j]; j += 1
-        end
-        if group.size == 1 && rows.any?
-          rows[-1] << it
+        nxt = items[i + 1]
+        if nxt
+          rows << [it, nxt]; i += 2
+        elsif rows.any? && rows[-1].size == 1
+          rows[-1] << it; i += 1
+        elsif rows.any?
+          a, b = rows.pop
+          rows << [a]
+          rows << [b, it]; i += 1
         else
-          rows << group
+          rows << [it]; i += 1
         end
-        i = j
         full_next = true
       else
         nxt = items[i + 1]
