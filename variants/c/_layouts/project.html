@@ -11,9 +11,8 @@ layout: base
   <header class="pj-h">
     <p><a href="{{ '/work/' | relative_url }}">포트폴리오</a> / {{ site.data.categories[page.category].label }}</p>
     <h1>{{ page.title }}</h1>
-    <p class="pj-m">{{ site.data.categories[page.category].ko }}{% if page.place and page.place != "" %} · {{ page.place }}{% endif %} · 사진 {{ page.photos.size }}장</p>
+    <p class="pj-m">{{ site.data.categories[page.category].ko }}{% if page.place and page.place != "" %} · {{ page.place }}{% endif %}</p>
   </header>
-  {%- if page.gallery == "rows" %}
   <div class="pj-g rows">
   {%- assign rows = page.photos | gallery_rows %}{%- assign c = 0 %}
   {%- for row in rows %}
@@ -24,13 +23,6 @@ layout: base
     </div>
   {%- endfor %}
   </div>
-  {%- else %}
-  <div class="pj-g">
-  {%- for ph in page.photos %}
-    <img src="{{ ph }}" alt="{{ page.title }} {{ forloop.index }}" {% if forloop.index > 2 %}loading="lazy"{% endif %}>
-  {%- endfor %}
-  </div>
-  {%- endif %}
   {%- if n > 1 %}
   <nav class="pj-n" aria-label="다른 작업">
     <a class="pv" href="{{ pv.url | relative_url }}"><small>← 이전 작업</small>{{ pv.title }}</a>

@@ -44,10 +44,6 @@ module InouGallery
           rows << [it, nxt]; i += 2
         elsif rows.any? && rows[-1].size == 1
           rows[-1] << it; i += 1
-        elsif rows.any?
-          a, b = rows.pop
-          rows << [a]
-          rows << [b, it]; i += 1
         else
           rows << [it]; i += 1
         end
@@ -60,6 +56,31 @@ module InouGallery
           rows << [it]; i += 1; full_next = false
         end
       end
+    end
+    InouGallery.fix_lone(rows)
+  end
+
+  # 세로 사진이 혼자 남은 줄은 앞뒤 가로 사진과 짝을 다시 맞춥니다. 순서는 그대로입니다.
+  def self.fix_lone(rows)
+    port = ->(x) { x['r'] < 1 }
+    j = 0
+    while j < rows.size
+      if rows[j].size == 1 && port.(rows[j][0])
+        k = j
+        k -= 1 while k > 0 && rows[k - 1].size == 2 && rows[k - 1].all?(&port)
+        prev = k > 0 ? rows[k - 1] : nil
+        nxt = rows[j + 1]
+        if prev && prev.size == 1
+          flat = rows[(k - 1)..j].flatten
+          rows[(k - 1)..j] = flat.each_slice(2).to_a
+        elsif prev && prev.size == 2 && prev.none?(&port)
+          flat = rows[k..j].flatten.unshift(prev[1])
+          rows[(k - 1)..j] = [[prev[0]]] + flat.each_slice(2).to_a
+        elsif nxt && nxt.size == 1
+          rows[j..(j + 1)] = [[rows[j][0], nxt[0]]]
+        end
+      end
+      j += 1
     end
     rows
   end
