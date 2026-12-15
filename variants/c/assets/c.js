@@ -131,15 +131,19 @@
       data._subject = '[홈페이지 문의] ' + (data['이름'] || '');
       data._template = 'table';
       data._captcha = 'false';
-      btn.disabled = true; btn.textContent = '보내는 중…'; msg.textContent = ''; msg.className = 'qf-msg';
+      // 누르는 즉시 접수 안내를 보여 주고, 실제 전송은 뒤에서 이어서 합니다(keepalive: 페이지를 떠나도 전송 유지).
+      const saved = [...f.elements].filter(el => el.name && el.name !== '_honey').map(el => [el, el.type === 'checkbox' ? el.checked : el.value]);
+      f.reset(); msg.textContent = '문의가 접수되었습니다. 확인 후 연락드리겠습니다.'; msg.className = 'qf-msg ok';
+      btn.disabled = true; setTimeout(() => { btn.disabled = false; }, 3000);
       try {
-        const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || r.status);
-        f.reset(); msg.textContent = '문의가 접수되었습니다. 확인 후 연락드리겠습니다.'; msg.className = 'qf-msg ok';
       } catch (err) {
-        msg.textContent = '보내지 못했습니다. 잠시 후 다시 시도하시거나 인스타그램으로 문의해 주세요.'; msg.className = 'qf-msg err';
-      } finally { btn.disabled = false; btn.innerHTML = '문의 보내기 <i>→</i>'; }
+        saved.forEach(([el, v]) => { if (el.type === 'checkbox') el.checked = v; else el.value = v; });
+        msg.textContent = '전송이 완료되지 않았습니다. 작성하신 내용은 그대로 두었으니 다시 보내 주시거나 인스타그램으로 문의해 주세요.'; msg.className = 'qf-msg err';
+        btn.disabled = false;
+      }
     });
   }
 }
