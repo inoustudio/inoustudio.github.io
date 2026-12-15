@@ -150,6 +150,9 @@ h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.035em;line-height:1.2
 .band::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.4)}
 .band span{position:absolute;z-index:2;left:38px;bottom:48px;font-family:var(--disp);font-size:clamp(30px,3.9vw,58px);font-weight:700;letter-spacing:-.04em;line-height:1.1}
 .band small{display:block;font-size:16px;font-weight:400;letter-spacing:0;margin-bottom:18px;opacity:.9}
+.band-l{font-weight:inherit}.band-l u{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:4px;transition:background-size .6s cubic-bezier(.25,.46,.45,.94)}
+.band-l i{font-style:normal;display:inline-block;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+@media(hover:hover){.band span:hover .band-l u{background-size:100% 2px}.band span:hover .band-l i{transform:translateX(12px)}}
 
 .ft{background:var(--dark);color:#bdbcb8;padding:70px 28px 34px;font-size:14px}
 .ft-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:40px}
