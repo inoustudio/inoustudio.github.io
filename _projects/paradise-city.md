@@ -1,5 +1,7 @@
 ---
-title: "파라다이스시티"
+redirect_from:
+  - /16a4cbcd479471
+title: 파라다이스시티 협업
 category: space
 date: 2026-09-15
 place: ""
@@ -12,6 +14,4 @@ photos:
   - /images/paradise-city/05.jpg
   - /images/paradise-city/06.jpg
   - /images/paradise-city/07.jpg
-redirect_from:
-  - /16a4cbcd479471
 ---
