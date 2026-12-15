@@ -142,7 +142,7 @@ h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.035em;line-height:1.2
 .band{position:relative;display:block;height:64vh;min-height:420px;margin-top:150px;color:#fff;overflow:hidden}
 .band img{width:100%;height:100%;object-fit:cover;transform:translate3d(0,var(--py,0px),0) scale(1.18);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .band:hover img{transform:translate3d(0,var(--py,0px),0) scale(1.22)}
-.px img{transition-property:none}.px:hover img{transition-property:transform}
+.px img{transition:transform .8s cubic-bezier(.22,.61,.36,1)}.px:hover img{transition-duration:1.1s}
 .band::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.4)}
 .band span{position:absolute;z-index:2;left:38px;bottom:48px;font-family:var(--disp);font-size:clamp(30px,3.9vw,58px);font-weight:700;letter-spacing:-.04em;line-height:1.1}
 .band small{display:block;font-size:16px;font-weight:400;letter-spacing:0;margin-bottom:18px;opacity:.9}
@@ -298,8 +298,8 @@ body:not(.home) .ft{margin-top:150px}
 .hero-t,.hero-n,.hero-s{transform:translate3d(0,calc(var(--p,0)*-70px),0);opacity:calc(1 - var(--p,0)*1.6)}
 .hero-t,.hero-n,.hero-s{z-index:3}
 /* 내려가며 나타나기 */
-.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.1,1),transform .9s cubic-bezier(.2,.7,.1,1);transition-delay:var(--d,0s)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.4s cubic-bezier(.25,.46,.45,.94),transform 1.6s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
-.rv-h{clip-path:inset(0 0 100% 0);transform:translateY(28px);transition:clip-path 1.1s cubic-bezier(.2,.7,.1,1),transform 1.1s cubic-bezier(.2,.7,.1,1);transition-delay:var(--d,0s)}
+.rv-h{clip-path:inset(0 0 100% 0);transform:translateY(18px);transition:clip-path 1.5s cubic-bezier(.22,.61,.36,1),transform 1.6s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0s)}
 .rv-h.in{clip-path:inset(0 0 -10% 0);transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.hero-f img{transform:none!important}.hero-m,.hero-t,.hero-n,.hero-s{transform:none!important}.rv{opacity:1;transform:none}.rv-h{clip-path:none;transform:none}.cat img,.band img{transform:none!important}}

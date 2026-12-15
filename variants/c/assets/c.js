@@ -47,10 +47,10 @@
     const mark = (el, d) => { if (el.getBoundingClientRect().top < innerHeight * .92) return; el.classList.add('rv'); if (d) el.style.setProperty('--d', d + 's'); io.observe(el); };
     const markH = (el, d) => { if (el.getBoundingClientRect().top < innerHeight * .92) return; el.classList.add('rv-h'); if (d) el.style.setProperty('--d', d + 's'); io.observe(el); };
     document.querySelectorAll('.stm h2, .sec h2').forEach(el => markH(el, 0));
-    document.querySelectorAll('.stm-f li').forEach((el, k) => mark(el, .15 + k * .08));
-    document.querySelectorAll('.cats-g .cat').forEach((el, k) => mark(el, k * .12));
-    document.querySelectorAll('.scn-i').forEach((el, k) => mark(el, Math.min(k, 3) * .1));
-    groups.forEach(g => document.querySelectorAll(g).forEach(el => { if (!el.querySelector('.cat, .scn-i')) mark(el, .15); }));
+    document.querySelectorAll('.stm-f li').forEach((el, k) => mark(el, .2 + k * .12));
+    document.querySelectorAll('.cats-g .cat').forEach((el, k) => mark(el, k * .18));
+    document.querySelectorAll('.scn-i').forEach((el, k) => mark(el, Math.min(k, 3) * .15));
+    groups.forEach(g => document.querySelectorAll(g).forEach(el => { if (!el.querySelector('.cat, .scn-i')) mark(el, .25); }));
     // 사진이 스크롤보다 천천히 움직이는 효과
     const pxs = [...document.querySelectorAll('.cat, .band')];
     if (pxs.length) {
