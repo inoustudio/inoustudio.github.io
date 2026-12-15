@@ -42,12 +42,23 @@
     addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(par); } }, { passive: true }); par();
   }
   if ('IntersectionObserver' in window && !still2) {
-    const groups = ['.stm-t', '.stm-f', '.sec', '.cats-g', '.scn-s', '.band span', '.wk-g', '.inf-p > div', '.pj-n', '.pj-t'];
+    const groups = ['.stm-t p', '.sec p', '.sec .more', '.scn-b', '.cats-g', '.scn-s', '.band span', '.wk-g', '.inf-p > div', '.pj-n', '.pj-t'];
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     const mark = (el, d) => { if (el.getBoundingClientRect().top < innerHeight * .92) return; el.classList.add('rv'); if (d) el.style.setProperty('--d', d + 's'); io.observe(el); };
+    const markH = (el, d) => { if (el.getBoundingClientRect().top < innerHeight * .92) return; el.classList.add('rv-h'); if (d) el.style.setProperty('--d', d + 's'); io.observe(el); };
+    document.querySelectorAll('.stm h2, .sec h2').forEach(el => markH(el, 0));
+    document.querySelectorAll('.stm-f li').forEach((el, k) => mark(el, .15 + k * .08));
     document.querySelectorAll('.cats-g .cat').forEach((el, k) => mark(el, k * .12));
     document.querySelectorAll('.scn-i').forEach((el, k) => mark(el, Math.min(k, 3) * .1));
-    groups.forEach(g => document.querySelectorAll(g).forEach(el => { if (!el.querySelector('.cat, .scn-i')) mark(el, 0); }));
+    groups.forEach(g => document.querySelectorAll(g).forEach(el => { if (!el.querySelector('.cat, .scn-i')) mark(el, .15); }));
+    // 사진이 스크롤보다 천천히 움직이는 효과
+    const pxs = [...document.querySelectorAll('.cat, .band')];
+    if (pxs.length) {
+      pxs.forEach(el => el.classList.add('px'));
+      let t2 = false;
+      const upd = () => { t2 = false; const vh = innerHeight; pxs.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return; const c = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); const amt = el.classList.contains('band') ? 7 : 4; el.style.setProperty('--py', (-c * amt).toFixed(2) + '%'); }); };
+      addEventListener('scroll', () => { if (!t2) { t2 = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+    }
   }
 
   const s = document.querySelector('.scn-s');
