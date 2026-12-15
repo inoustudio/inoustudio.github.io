@@ -39,6 +39,29 @@
     const step = () => s.querySelector('.scn-i').offsetWidth + 14;
     document.querySelector('.scn .pv').onclick = () => s.scrollBy({ left: -step(), behavior: 'smooth' });
     document.querySelector('.scn .nv').onclick = () => s.scrollBy({ left: step(), behavior: 'smooth' });
+    // 마우스로 끌어서 넘기기
+    let down = false, moved = false, x0 = 0, l0 = 0, lastX = 0, lastT = 0, v = 0;
+    s.addEventListener('dragstart', e => e.preventDefault());
+    s.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; x0 = lastX = e.clientX; l0 = s.scrollLeft; lastT = performance.now(); v = 0;
+    });
+    addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 5) { moved = true; s.classList.add('drag'); }
+      if (!moved) return;
+      const now = performance.now(); v = (e.clientX - lastX) / Math.max(1, now - lastT); lastX = e.clientX; lastT = now;
+      s.scrollLeft = l0 - dx;
+    });
+    addEventListener('pointerup', () => {
+      if (!down) return; down = false;
+      if (!moved) return;
+      const target = s.scrollLeft - v * 260, w = step();
+      s.classList.remove('drag');
+      s.scrollTo({ left: Math.round(target / w) * w, behavior: 'smooth' });
+    });
+    s.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }
 
   const tabs = [...document.querySelectorAll('.tabs button')];

@@ -96,6 +96,10 @@ h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.035em;line-height:1.2
 .scn-b a{margin-left:14px;text-decoration:underline;text-underline-offset:5px}
 .scn-s{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 28px;padding:0 28px 10px;scrollbar-width:none}
 .scn-s::-webkit-scrollbar{display:none}
+@media(hover:hover){.scn-s{cursor:grab}}
+.scn-s.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.scn-s.drag .scn-i{pointer-events:none}
+.scn-i img{-webkit-user-drag:none;user-select:none}
 .scn-i{flex:0 0 min(34vw,520px);scroll-snap-align:start}
 .scn-i{position:relative}
 .scn-i figure{margin:0;overflow:hidden;position:relative;background:#111}
