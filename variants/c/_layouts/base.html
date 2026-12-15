@@ -40,7 +40,9 @@
   </div>
   <p class="ft-c"><span>© {{ site.time | date: "%Y" }} INOU STUDIO. All rights reserved.</span><a href="{{ '/privacy/' | relative_url }}">개인정보처리방침</a></p>
 </footer>
+{%- unless page.permalink == '/contact/' %}
 <a class="fab" href="{{ '/contact/' | relative_url }}">촬영 문의 →</a>
+{%- endunless %}
 <script src="{{ '/assets/c.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

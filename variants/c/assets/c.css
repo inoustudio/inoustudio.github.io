@@ -304,6 +304,7 @@ body:not(.home) .ft{margin-top:150px}
   .fab{display:block;right:14px;bottom:14px}
   .inf-btn{flex-direction:column;align-items:stretch;gap:20px}.inf-sns{display:flex;flex-wrap:wrap;gap:14px 20px}.inf-sns a{white-space:nowrap}
   .inf-btn>a{order:2;align-self:flex-end;padding:10px 18px;font-size:14px}
+  .qf button{align-self:flex-end;padding:11px 20px;font-size:15px}
 }
 /* 사진 카드 모서리 */
 
