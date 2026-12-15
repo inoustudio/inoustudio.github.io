@@ -1,5 +1,7 @@
 ---
-title: "부산 OG9_2"
+redirect_from:
+  - /og9-2
+title: OG9
 category: space
 date: 2026-08-25
 place: ""
@@ -29,6 +31,4 @@ photos:
   - /images/busan-og9/22.jpg
   - /images/busan-og9/23.jpg
   - /images/busan-og9/24.jpg
-redirect_from:
-  - /og9-2
 ---
