@@ -79,3 +79,4 @@ content:
       - { name: kakao, label: "카카오톡 채널 주소 (비우면 숨김)", type: string }
       - { name: instagram, label: 인스타그램 주소, type: string }
       - { name: blog, label: 블로그 주소, type: string }
+      - { name: form_email, label: "문의 양식을 받을 이메일", type: string }

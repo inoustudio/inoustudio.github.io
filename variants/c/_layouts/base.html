@@ -8,7 +8,7 @@
 <header class="hd">
   <a class="logo" href="{{ '/' | relative_url }}"><img class="w" src="/assets/img/logo.png" alt="INOU STUDIO"><img class="k" src="/assets/img/logo-dark.png" alt=""></a>
   <nav class="hd-n">
-    <a href="{{ '/work/' | relative_url }}"{% if page.url contains '/work/' %} class="on"{% endif %}>Work</a>
+    <a href="{{ '/work/' | relative_url }}"{% if page.url contains '/work/' %} class="on"{% endif %}>포트폴리오</a>
     <a href="{{ '/info/' | relative_url }}"{% if page.url contains '/info/' %} class="on"{% endif %}>촬영 안내</a>
     <a class="hd-cta" href="{{ '/contact/' | relative_url }}">촬영 문의</a>
   </nav>
@@ -16,18 +16,18 @@
 </header>
 <nav class="menu" id="menu" hidden>
   <div class="menu-in">
-    <a href="{{ '/' | relative_url }}"><small>01</small>Home</a>
-    <a href="{{ '/work/' | relative_url }}"><small>02</small>Work</a>
+    <a href="{{ '/' | relative_url }}"><small>01</small>홈</a>
+    <a href="{{ '/work/' | relative_url }}"><small>02</small>포트폴리오</a>
     <a href="{{ '/info/' | relative_url }}"><small>03</small>촬영 안내</a>
-    <a href="{{ '/contact/' | relative_url }}"><small>04</small>Contact</a>
+    <a href="{{ '/contact/' | relative_url }}"><small>04</small>촬영 문의</a>
   </div>
   <img src="/images/daegu-apartment-hanssem/03.jpg" alt="" loading="lazy">
 </nav>
 {{ content }}
 <footer class="ft">
   <div class="ft-in">
-    <div><img src="/assets/img/logo.png" alt="INOU STUDIO" class="ft-logo"><p>대구·경북 기반 촬영 스튜디오<br>건축·인테리어 · 병원·기업 · 행사</p></div>
-    <ul><li><a href="{{ '/' | relative_url }}">Home</a></li><li><a href="{{ '/work/' | relative_url }}">Work</a></li><li><a href="{{ '/info/' | relative_url }}">촬영 안내</a></li><li><a href="{{ '/contact/' | relative_url }}">Contact</a></li></ul>
+    <div><img src="/assets/img/logo.png" alt="INOU STUDIO" class="ft-logo"><p>대구·경북 기반 촬영 스튜디오<br>건축·인테리어 · 병원·기업 · 학교·기관 · 행사</p></div>
+    <ul><li><a href="{{ '/' | relative_url }}">홈</a></li><li><a href="{{ '/work/' | relative_url }}">포트폴리오</a></li><li><a href="{{ '/info/' | relative_url }}">촬영 안내</a></li><li><a href="{{ '/contact/' | relative_url }}">촬영 문의</a></li></ul>
     <ul>
       {%- assign c = site.data.contact %}
       <li>대구·경북 출장비 없음</li>

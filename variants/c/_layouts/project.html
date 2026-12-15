@@ -6,7 +6,7 @@ layout: base
 {%- assign nx = list[i] | default: list[0] -%}
 <section class="pj">
   <header class="pj-h">
-    <p><a href="{{ '/work/' | relative_url }}">Work</a> / {{ site.data.categories[page.category].label }}</p>
+    <p><a href="{{ '/work/' | relative_url }}">포트폴리오</a> / {{ site.data.categories[page.category].label }}</p>
     <h1>{{ page.title }}</h1>
     <p class="pj-m">{{ site.data.categories[page.category].ko }}{% if page.place and page.place != "" %} · {{ page.place }}{% endif %} · 사진 {{ page.photos.size }}장</p>
   </header>
@@ -16,7 +16,7 @@ layout: base
   {%- endfor %}
   </div>
   <div class="pj-n">
-    <a href="{{ '/work/' | relative_url }}">← 전체 작업</a>
+    <a href="{{ '/work/' | relative_url }}">← 포트폴리오</a>
     <a href="{{ nx.url | relative_url }}"><small>다음 작업</small>{{ nx.title }} →</a>
   </div>
 </section>

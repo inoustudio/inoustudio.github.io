@@ -38,3 +38,30 @@
     addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
   }
 }
+{
+  const f = document.getElementById('qf');
+  if (f) {
+    const msg = f.querySelector('.qf-msg'), btn = f.querySelector('button');
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!f.checkValidity()) { msg.textContent = '* 표시된 항목을 모두 채우고 개인정보 수집에 동의해 주세요.'; msg.className = 'qf-msg err'; f.reportValidity(); return; }
+      if (f._honey.value) return;
+      const to = f.dataset.to;
+      if (!to) { msg.textContent = '문의 양식을 연결하는 중입니다. 잠시 인스타그램이나 블로그로 문의해 주세요.'; msg.className = 'qf-msg err'; return; }
+      const data = Object.fromEntries(new FormData(f));
+      delete data._honey;
+      data._subject = '[홈페이지 문의] ' + (data['이름'] || '');
+      data._template = 'table';
+      data._captcha = 'false';
+      btn.disabled = true; btn.textContent = '보내는 중…'; msg.textContent = ''; msg.className = 'qf-msg';
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || r.status);
+        f.reset(); msg.textContent = '문의가 접수되었습니다. 확인 후 연락드리겠습니다.'; msg.className = 'qf-msg ok';
+      } catch (err) {
+        msg.textContent = '보내지 못했습니다. 잠시 후 다시 시도하시거나 인스타그램으로 문의해 주세요.'; msg.className = 'qf-msg err';
+      } finally { btn.disabled = false; btn.textContent = '문의 보내기'; }
+    });
+  }
+}
