@@ -335,4 +335,11 @@ body:not(.home) .ft{margin-top:150px}
 @supports (animation-timeline:view()){@media(pointer:coarse) and (prefers-reduced-motion:no-preference){
 .cat{view-timeline-name:--pc}.cat img{animation:px-c linear both;animation-timeline:--pc}
 }}
+@view-transition{navigation:auto}
+.hd{view-transition-name:hd}
+::view-transition-group(hd){animation-duration:.4s}
+::view-transition-old(root){animation:vt-o .3s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-i .7s cubic-bezier(.16,.7,.2,1) .12s both}
+@keyframes vt-o{to{opacity:0}}@keyframes vt-i{from{opacity:0;transform:translate3d(0,18px,0)}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.hero-f img{transform:none!important}.hero-m,.hero-t,.hero-n,.hero-s{transform:none!important}.rv{opacity:1;transform:none}.rv-h .ln>i{transform:none!important}.cat img,.band img{translate:none!important;scale:1.1!important}}
