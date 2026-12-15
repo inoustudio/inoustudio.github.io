@@ -287,6 +287,8 @@ body:not(.home) .ft{margin-top:150px}
   .pj-n{grid-template-columns:1fr 1fr}.pj-n .ls{display:none}.pj-t{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .ct{grid-template-columns:1fr;padding:100px 16px 0;gap:36px}.qf{padding:22px 18px}.qf-r{grid-template-columns:1fr}
   .fab{display:block;right:14px;bottom:14px}
+  .inf-btn{flex-direction:column;align-items:stretch;gap:20px}.inf-sns{display:flex;flex-wrap:wrap;gap:14px 20px}.inf-sns a{white-space:nowrap}
+  .inf-btn>a{order:2;align-self:flex-end;padding:10px 18px;font-size:14px}
 }
 /* 사진 카드 모서리 */
 .cat,.scn-i figure,.pj-t figure,.wk-i figure{border-radius:6px;clip-path:inset(0 round 6px);isolation:isolate}
