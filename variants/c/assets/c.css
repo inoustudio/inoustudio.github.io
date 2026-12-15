@@ -92,8 +92,8 @@ h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.035em;line-height:1.2
 .cats{background:var(--stone);padding:110px 0}
 .cats .sec{max-width:1320px}
 .cats-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1320px;margin:0 auto;padding:0 28px}
-.cat{position:relative;display:block;aspect-ratio:4/5;max-height:560px;width:100%;color:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.09);transition:box-shadow .6s cubic-bezier(.25,.46,.45,.94)}
-.cat:hover{box-shadow:0 2px 6px rgba(0,0,0,.06),0 18px 44px rgba(0,0,0,.14)}
+.cat{position:relative;display:block;aspect-ratio:4/5;max-height:560px;width:100%;color:#fff;border-radius:6px;box-shadow:2px 4px 12px rgba(0,0,0,.12)}
+.cat:hover{box-shadow:2px 4px 16px rgba(0,0,0,.22);scale:1.01}
 .cat-m{position:absolute;inset:0;overflow:hidden;border-radius:6px;clip-path:inset(0 round 6px);isolation:isolate}
 .cat img{width:100%;height:100%;object-fit:cover;translate:0 var(--py,0px);scale:1.1;transition:scale 1.4s cubic-bezier(.25,.46,.45,.94)}
 .cat::after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(rgba(0,0,0,.35),transparent 28%,transparent 50%,rgba(0,0,0,.6));transition:background .5s}
@@ -305,6 +305,7 @@ body:not(.home) .ft{margin-top:150px}
 /* 내려가며 나타나기 */
 .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity 1.4s cubic-bezier(.25,.46,.45,.94),transform 1.6s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0s);will-change:opacity,transform;backface-visibility:hidden}
 .rv.done{will-change:auto}
+.cats-g .cat,.cats-g .cat.rv{transition:opacity 1.4s cubic-bezier(.25,.46,.45,.94),transform 1.6s cubic-bezier(.22,.61,.36,1),box-shadow .5s cubic-bezier(0,0,.5,1),scale .5s cubic-bezier(0,0,.5,1);transition-delay:var(--d,0s),var(--d,0s),0s,0s}
 .rv.in{opacity:1;transform:none}
 .rv-h .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .rv-h .ln>i{display:block;font-style:normal;transform:translate3d(0,105%,0);transition:transform 1.2s cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--d,0s) + var(--k,0) * .08s);will-change:transform}
