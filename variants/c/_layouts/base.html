@@ -17,10 +17,11 @@
 </header>
 <nav class="menu" id="menu" hidden>
   <div class="menu-in">
-    <a href="{{ '/' | relative_url }}"><small>01</small>홈</a>
-    <a href="{{ '/work/' | relative_url }}"><small>02</small>포트폴리오</a>
-    <a href="{{ '/info/' | relative_url }}"><small>03</small>촬영 안내</a>
-    <a href="{{ '/contact/' | relative_url }}"><small>04</small>촬영 문의</a>
+    <a href="{{ '/' | relative_url }}"><small>01</small>홈<i>→</i></a>
+    <a href="{{ '/work/' | relative_url }}"><small>02</small>포트폴리오<i>→</i></a>
+    <a href="{{ '/info/' | relative_url }}"><small>03</small>촬영 안내<i>→</i></a>
+    <a href="{{ '/contact/' | relative_url }}"><small>04</small>촬영 문의<i>→</i></a>
+    <div class="menu-f">{% include sns.html label=true cls="menu-sns" %}</div>
   </div>
   <img src="/images/daegu-apartment-hanssem/03.jpg" alt="" loading="lazy">
 </nav>
