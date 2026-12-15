@@ -52,7 +52,7 @@ bodyclass: home
   <div class="scn-s">
   {%- for s in site.data.featured.scenes %}
     {%- assign p = site.projects | where_exp: "x", "x.slug == s.slug" | first %}
-    <a class="scn-i" href="{{ p.url | relative_url }}"><figure><img src="{{ s.image }}" alt="{{ p.title }}" loading="lazy"></figure><span><small>{{ site.data.categories[p.category].label }}</small>{{ p.title }}</span></a>
+    <a class="scn-i" href="{{ p.url | relative_url }}"><figure><span class="scn-m"><img src="{{ s.image }}" alt="{{ p.title }}" loading="lazy"></span></figure><span><small>{{ site.data.categories[p.category].label }}</small>{{ p.title }}</span></a>
   {%- endfor %}
   </div>
 </section>
