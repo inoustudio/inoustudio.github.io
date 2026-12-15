@@ -1,5 +1,7 @@
 ---
-title: "오지구"
+redirect_from:
+  - /16a268bf0973d2
+title: OG9
 category: space
 date: 2026-08-18
 place: ""
@@ -16,6 +18,4 @@ photos:
   - /images/ojigu/09.jpg
   - /images/ojigu/10.jpg
   - /images/ojigu/11.jpg
-redirect_from:
-  - /16a268bf0973d2
 ---
