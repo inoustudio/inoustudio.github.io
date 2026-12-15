@@ -111,7 +111,7 @@ h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.035em;line-height:1.2
 .scn-b button{width:46px;height:46px;border:1px solid var(--line);border-radius:50%}
 .scn-b button:hover{border-color:var(--ink)}
 .scn-b .more{margin-left:14px}
-.scn-s{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 28px;padding:12px 28px 10px;margin-top:-12px;scrollbar-width:none}
+.scn-s{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;scroll-padding:0 28px;padding:12px 28px 10px;margin-top:-12px;scrollbar-width:none}
 .scn-s::-webkit-scrollbar{display:none}
 @media(hover:hover){.scn-s{cursor:grab}}
 .scn-s.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
