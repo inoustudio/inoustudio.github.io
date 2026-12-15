@@ -73,7 +73,10 @@ h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.035em;line-height:1.2
 .sec{padding:0 28px;margin:0 auto 40px;max-width:1400px}
 .sec h2{font-size:clamp(28px,2.6vw,36px);font-weight:700}
 .sec h2 em{font-style:normal;font-family:"Pretendard Variable",sans-serif;font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0;margin-left:10px;vertical-align:middle}
-.sec .more{font-size:14px;text-decoration:underline;text-underline-offset:5px;white-space:nowrap}
+.more{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;white-space:nowrap;padding-bottom:5px;background:linear-gradient(currentColor,currentColor) left bottom/100% 1px no-repeat;transition:background-size .45s cubic-bezier(.2,.7,.1,1),opacity .3s}
+.more i{font-style:normal;display:inline-block;transition:transform .45s cubic-bezier(.2,.7,.1,1)}
+.more:hover{background-size:0 1px;background-position:right bottom}
+.more:hover i{transform:translateX(5px)}
 .sec p{margin:10px 0 0;color:var(--mute);font-size:16px}
 .sec.row{display:flex;justify-content:space-between;align-items:end}
 .cats{background:var(--stone);padding:110px 0}
@@ -93,7 +96,7 @@ h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.035em;line-height:1.2
 .scn-b{display:flex;gap:10px;align-items:center;font-size:14px}
 .scn-b button{width:46px;height:46px;border:1px solid var(--line);border-radius:50%}
 .scn-b button:hover{border-color:var(--ink)}
-.scn-b a{margin-left:14px;text-decoration:underline;text-underline-offset:5px}
+.scn-b .more{margin-left:14px}
 .scn-s{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 28px;padding:0 28px 10px;scrollbar-width:none}
 .scn-s::-webkit-scrollbar{display:none}
 @media(hover:hover){.scn-s{cursor:grab}}
