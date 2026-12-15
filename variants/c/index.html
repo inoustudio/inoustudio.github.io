@@ -38,7 +38,7 @@ bodyclass: home
   <header class="sec row"><div><h2>촬영 분야 <em>Services</em></h2><p>공간, 병원·기업, 학교·기관, 행사를 촬영합니다.</p></div><a class="more" href="{{ '/info/' | relative_url }}">촬영 안내 보기 <i>→</i></a></header>
   <div class="cats-g">
   {%- for c in site.data.featured.cats %}
-    <a class="cat" href="{{ '/info/' | relative_url }}#{{ c.key }}">
+    <a class="cat" href="{{ '/info/' | relative_url }}{% unless c.key == 'space' %}#{{ c.key }}{% endunless %}">
       <span class="cat-m"><img src="{{ c.image }}" alt="" loading="lazy"{% if c.pos %} style="object-position:{{ c.pos }}"{% endif %}></span>
       <span class="cat-t"><b>{{ c.label }}</b><small>{{ c.ko }}</small></span>
       <span class="cat-d"><span>{{ c.desc }}</span><em>{{ c.price }}</em></span>

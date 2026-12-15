@@ -20,7 +20,7 @@ h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.035em;line-height:1.2
 .sns{display:inline-flex;gap:14px;align-items:center}.sns a{display:inline-flex;align-items:center;gap:8px}.sns svg{width:22px;height:22px;display:block}.sns a:hover{opacity:.75}
 .logo img{width:100px}.logo .k{display:none}
 .home .hd{color:#fff}
-.hd.solid,.menu-open .hd{background:rgba(255,255,255,.96);color:var(--ink)!important;box-shadow:0 1px 0 var(--line)}
+.hd.solid,.menu-open .hd{background:#fff;color:var(--ink)!important;box-shadow:0 1px 0 var(--line)}
 .hd.solid .logo .w,.menu-open .hd .logo .w,body:not(.home) .hd .logo .w{display:none}
 .hd.solid .logo .k,.menu-open .hd .logo .k,body:not(.home) .hd .logo .k{display:block}
 .menu{position:fixed;inset:76px 0 0 0;z-index:39;background:#fff;display:grid;grid-template-columns:1fr 1fr}
@@ -295,7 +295,7 @@ body:not(.home) .ft{margin-top:150px}
   .cats{padding:80px 0}
   .scn{padding-top:90px}.scn-s{padding:12px 16px 10px;scroll-padding:0 16px}.scn-i{flex-basis:78vw}
   .price{padding-top:90px}.x-price{grid-template-columns:1fr;padding:0 16px}
-  .band{margin-top:100px;height:48vh}.band span{left:16px;bottom:30px}
+  .band{margin-top:100px;height:36vh;min-height:260px}.band span{left:16px;bottom:30px}
   .ft{padding:50px 16px 90px}.ft-in{grid-template-columns:1fr;gap:26px}
   .wk,.pj{padding:96px 16px 0}.wk-g{grid-template-columns:1fr;gap:36px}
   .pj-g{grid-template-columns:1fr;gap:10px}.pj-g img,.pj-g>img:nth-child(3n+1):nth-last-child(2){height:auto}
@@ -328,4 +328,8 @@ body:not(.home) .ft{margin-top:150px}
 .hero-m{animation:hp-m linear both;animation-timeline:scroll(root);animation-range:0 86svh}
 .hero::before{animation:hp-o linear both;animation-timeline:scroll(root);animation-range:0 86svh}
 .hero-t{animation:hp-t linear both;animation-timeline:scroll(root);animation-range:0 55svh}}}
+@keyframes px-c{from{translate:0 -4%}to{translate:0 4%}}@keyframes px-b{from{translate:0 -7%}to{translate:0 7%}}
+@supports (animation-timeline:view()){@media(pointer:coarse) and (prefers-reduced-motion:no-preference){
+.cat{view-timeline-name:--pc}.cat img{animation:px-c linear both;animation-timeline:--pc}
+.band{view-timeline-name:--pb}.band img{animation:px-b linear both;animation-timeline:--pb}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.hero-f img{transform:none!important}.hero-m,.hero-t,.hero-n,.hero-s{transform:none!important}.rv{opacity:1;transform:none}.rv-h .ln>i{transform:none!important}.cat img,.band img{translate:none!important;scale:1.1!important}}

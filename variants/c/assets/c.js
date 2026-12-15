@@ -54,7 +54,7 @@
     groups.forEach(g => document.querySelectorAll(g).forEach(el => { if (!el.querySelector('.cat, .scn-i')) mark(el, .25); }));
     // 사진이 스크롤보다 천천히 움직이는 효과
     const pxs = [...document.querySelectorAll('.cat, .band')];
-    if (pxs.length) {
+    if (pxs.length && !touch) {
       pxs.forEach(el => el.classList.add('px'));
       // 목표 위치를 향해 조금씩 따라가도록 해서 스크롤이 끊겨도 사진은 부드럽게 움직입니다
       const cur = pxs.map(() => null); let running = false;
