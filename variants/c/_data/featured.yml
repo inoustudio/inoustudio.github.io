@@ -8,8 +8,8 @@ scenes:
   - { slug: paradise-city-collab, image: /images/paradise-city-collab/01.jpg }
   - { slug: kwangjuyo-icheon, image: /images/kwangjuyo-icheon/01.jpg }
   - { slug: raydel-institute, image: /images/raydel-institute/07.jpg }
-  - { slug: daegu-citizens-orchestra, image: /images/daegu-citizens-orchestra/07.jpg }
-  - { slug: house-saucer, image: /images/house-saucer/04.jpg }
+  - { slug: daegu-citizens-orchestra, image: /images/daegu-citizens-orchestra/09.jpg }
+  - { slug: house-saucer-2, image: /images/house-saucer-2/08.jpg }
 
 # 첫 화면에서 차례로 바뀌는 사진 (가로 사진 권장)
 hero:
