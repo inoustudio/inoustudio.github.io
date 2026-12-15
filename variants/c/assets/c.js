@@ -36,7 +36,8 @@
   } else document.documentElement.classList.add('ready');
 
   const still2 = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (hero && !still2) {
+  const touch = matchMedia('(pointer: coarse)').matches;
+  if (hero && !still2 && !touch) {
     let tk = false;
     const par = () => { tk = false; const p = Math.min(Math.max(scrollY / hero.offsetHeight, 0), 1); hero.style.setProperty('--p', p.toFixed(3)); };
     addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(par); } }, { passive: true }); par();
