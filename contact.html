@@ -17,7 +17,7 @@ description: 이노우스튜디오 촬영 문의. 촬영 종류, 장소, 희망 
   <div class="ways">
     {%- if site.data.contact.phone != "" %}<a href="tel:{{ site.data.contact.phone | remove: '-' }}"><small>전화·문자</small>{{ site.data.contact.phone }}</a>{% endif %}
     {%- if site.data.contact.kakao != "" %}<a href="{{ site.data.contact.kakao }}" target="_blank" rel="noopener"><small>카카오톡</small>채널 문의</a>{% endif %}
-    {%- if site.data.contact.email != "" %}<a href="mailto:{{ site.data.contact.email }}"><small>이메일</small>{{ site.data.contact.email }}</a>{% endif %}
+    {%- if site.data.contact.email != "" %}{% include email.html e=site.data.contact.email label="이메일" %}{% endif %}
     {%- if site.data.contact.instagram != "" %}<a href="{{ site.data.contact.instagram }}" target="_blank" rel="noopener"><small>Instagram</small>@inou_studio</a>{% endif %}
     {%- if site.data.contact.blog != "" %}<a href="{{ site.data.contact.blog }}" target="_blank" rel="noopener"><small>네이버 블로그</small>blog.naver.com/inoustudio</a>{% endif %}
   </div>

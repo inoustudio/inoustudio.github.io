@@ -93,7 +93,7 @@
       e.preventDefault();
       if (!f.checkValidity()) { msg.textContent = '* 표시된 항목을 모두 채우고 개인정보 수집에 동의해 주세요.'; msg.className = 'qf-msg err'; f.reportValidity(); return; }
       if (f._honey.value) return;
-      const to = f.dataset.to;
+      const to = f.dataset.tu && f.dataset.td ? f.dataset.tu + '\u0040' + f.dataset.td : '';
       if (!to) { msg.textContent = '문의 양식을 연결하는 중입니다. 잠시 인스타그램이나 블로그로 문의해 주세요.'; msg.className = 'qf-msg err'; return; }
       const data = Object.fromEntries(new FormData(f));
       delete data._honey;

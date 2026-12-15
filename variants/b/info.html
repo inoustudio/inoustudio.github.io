@@ -21,7 +21,7 @@ permalink: /info/
     {%- assign c = site.data.contact %}
     <ul>
       {%- if c.phone != "" %}<li><a href="tel:{{ c.phone | remove: '-' }}">{{ c.phone }}</a></li>{% endif %}
-      {%- if c.email != "" %}<li><a href="mailto:{{ c.email }}">{{ c.email }}</a></li>{% endif %}
+      {%- if c.email != "" %}<li>{% include email.html e=c.email %}</li>{% endif %}
       {%- if c.kakao != "" %}<li><a href="{{ c.kakao }}">카카오톡 채널</a></li>{% endif %}
       <li><a href="{{ c.instagram }}" target="_blank" rel="noopener">Instagram @inou_studio</a></li>
       <li><a href="{{ c.blog }}" target="_blank" rel="noopener">blog.naver.com/inoustudio</a></li>

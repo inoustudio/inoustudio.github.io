@@ -11,11 +11,11 @@ permalink: /contact/
     <ul class="ct-tip"><li>촬영 종류와 장소</li><li>희망 날짜</li><li>공간 크기 또는 인원, 행사 시간</li><li>사진을 쓰실 곳 (홈페이지, SNS, 인쇄물 등)</li></ul>
     <div class="ct-d">
       {%- if c.phone != "" %}<p><small>전화·문자</small><a href="tel:{{ c.phone | remove: '-' }}">{{ c.phone }}</a></p>{% endif %}
-      {%- if c.email != "" %}<p><small>이메일</small><a href="mailto:{{ c.email }}">{{ c.email }}</a></p>{% endif %}
+      {%- if c.email != "" %}<p><small>이메일</small>{% include email.html e=c.email %}</p>{% endif %}
       {% include sns.html label=true cls="ct-sns" %}
     </div>
   </div>
-  <form class="qf" id="qf" data-to="{{ c.form_email }}" novalidate>
+  <form class="qf" id="qf" {% assign fp = c.form_email | split: "@" %}data-tu="{{ fp[0] }}" data-td="{{ fp[1] }}" novalidate>
     <div class="qf-r">
       <label><span>이름 또는 업체명 <i>*</i></span><input name="이름" required autocomplete="name"></label>
       <label><span>연락처 <i>*</i></span><input name="연락처" required type="tel" autocomplete="tel" placeholder="010-0000-0000"></label>

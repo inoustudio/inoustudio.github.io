@@ -33,7 +33,7 @@
       {%- assign c = site.data.contact %}
       <li>전국 출장 가능</li>
       {%- if c.phone != "" %}<li>{{ c.phone }}</li>{% endif %}
-      {%- if c.email != "" %}<li>{{ c.email }}</li>{% endif %}
+      {%- if c.email != "" %}<li>{% include email.html e=c.email %}</li>{% endif %}
       <li>{% include sns.html label=true cls="ft-sns" %}</li>
     </ul>
   </div>
