@@ -1,8 +1,11 @@
 ---
-title: "데누 쇼룸2"
+redirect_from:
+  - /2
+title: 데누 쇼룸
 category: space
 date: 2026-11-03
 place: ""
+sitemap: true
 cover: /images/denu-showroom-2/cover.jpg
 photos:
   - /images/denu-showroom-2/01.jpg
@@ -26,6 +29,4 @@ photos:
   - /images/denu-showroom-2/19.jpg
   - /images/denu-showroom-2/20.jpg
   - /images/denu-showroom-2/21.jpg
-redirect_from:
-  - /2
 ---
