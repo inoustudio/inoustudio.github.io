@@ -1,5 +1,6 @@
 ---
 title: "파라다이스시티"
+gallery: rows
 category: space
 date: 2026-09-08
 place: ""
