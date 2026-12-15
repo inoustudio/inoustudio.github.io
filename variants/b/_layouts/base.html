@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+{% if page.sitemap == false %}<meta name="robots" content="noindex, noimageindex">{% endif %}
 {% include head.html %}
 <link rel="stylesheet" href="{{ '/assets/b.css' | relative_url }}">
 </head>

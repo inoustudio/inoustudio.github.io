@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+{% if page.sitemap == false %}<meta name="robots" content="noindex, noimageindex">{% endif %}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {%- if page.title and page.title != site.title %}{% assign t = page.title | append: " | INOU STUDIO 이노우스튜디오" %}{% else %}{% assign t = site.title %}{% endif %}
 <title>{{ t }}</title>

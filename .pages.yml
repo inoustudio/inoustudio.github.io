@@ -42,6 +42,10 @@ content:
       - name: place
         label: 장소 (선택)
         type: string
+      - name: sitemap
+        label: 검색 노출 (끄면 구글·네이버 검색에 이 작업이 나오지 않게 요청합니다)
+        type: boolean
+        default: true
       - name: cover
         label: 목록에 보일 대표 사진 (비워 두면 첫 번째 사진)
         type: image

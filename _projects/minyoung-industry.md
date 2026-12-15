@@ -3,6 +3,7 @@ title: "민영산업"
 category: business
 date: 2026-11-17
 place: ""
+sitemap: false
 cover: /images/minyoung-industry/cover.jpg
 photos:
   - /images/minyoung-industry/01.jpg
