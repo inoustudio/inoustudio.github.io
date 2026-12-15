@@ -19,6 +19,7 @@
     const show = i => {
       cur = (i + fs.length) % fs.length;
       fs.forEach((f, k) => f.classList.toggle('on', k === cur));
+      requestAnimationFrame(() => fs.forEach((f, k) => f.classList.toggle('z', k === cur)));
       bs.forEach((b, k) => { b.classList.remove('on'); if (k === cur) { void b.offsetWidth; b.classList.add('on'); } });
       const nx = fs[(cur + 1) % fs.length].querySelector('img'); nx.loading = 'eager';
       left = DUR; run();

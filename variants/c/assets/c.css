@@ -36,8 +36,10 @@ h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.035em;line-height:1.2
 .hero-m{position:absolute;inset:0}
 .hero-f{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.6s cubic-bezier(.4,0,.2,1)}
 .hero-f.on{opacity:1;z-index:1}
-.hero-f img{width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 9s cubic-bezier(.25,.1,.25,1)}
-.hero-f.on img{transform:scale(1)}
+.hero-f img{width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform 7.5s cubic-bezier(.25,.1,.25,1)}
+.hero-f.z img{transform:scale(1.07)}
+.hero-f:nth-child(even) img{transform:scale(1.07)}
+.hero-f.z:nth-child(even) img{transform:scale(1)}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,.3),transparent 26%,transparent 40%,rgba(0,0,0,.66))}
 .hero-t,.hero-n{text-shadow:0 1px 18px rgba(0,0,0,.25)}
 .hero-t{position:absolute;z-index:2;left:40px;bottom:112px}
@@ -133,7 +135,7 @@ h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.035em;line-height:1.2
 .band img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
 .band:hover img{transform:scale(1.03)}
 .band::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.4)}
-.band span{position:absolute;z-index:2;left:38px;bottom:48px;font-family:var(--disp);font-size:clamp(34px,4.8vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1.1}
+.band span{position:absolute;z-index:2;left:38px;bottom:48px;font-family:var(--disp);font-size:clamp(30px,3.9vw,58px);font-weight:700;letter-spacing:-.04em;line-height:1.1}
 .band small{display:block;font-size:16px;font-weight:400;letter-spacing:0;margin-bottom:18px;opacity:.9}
 
 .ft{background:var(--dark);color:#bdbcb8;padding:70px 28px 34px;font-size:14px}
@@ -272,4 +274,4 @@ body:not(.home) .ft{margin-top:150px}
   .ct{grid-template-columns:1fr;padding:100px 16px 0;gap:36px}.qf{padding:22px 18px}.qf-r{grid-template-columns:1fr}
   .fab{display:block;right:14px;bottom:14px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.hero-f img{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.hero-f img{transform:none!important}}
