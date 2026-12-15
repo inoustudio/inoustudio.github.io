@@ -1,0 +1,43 @@
+---
+layout: base
+nav: index
+bodyclass: home
+---
+<section class="io">
+  <a class="half in" href="#index" data-f="in">
+    <img src="/images/sarauts/04.jpg" alt="실내 사진">
+    <span class="lb"><b>IN</b><small>실내 · 인테리어 · 사람</small></span>
+  </a>
+  <a class="half out" href="#index" data-f="out">
+    <img src="/images/bottle-camp/01.jpg" alt="외관 사진">
+    <span class="lb"><b>OUT</b><small>외관 · 건축 · 현장</small></span>
+  </a>
+</section>
+
+<section class="idx" id="index">
+  {%- assign items = site.projects | sort: "date" | reverse %}
+  <div class="idx-h">
+    <p>대구·경북 기반 촬영 스튜디오. 건축·인테리어, 병원·기업, 행사를 촬영합니다.</p>
+    <div class="flt">
+      <button class="on" data-f="all">전체 {{ items.size }}</button>
+      {%- for c in site.data.categories %}{% assign n = items | where: "category", c[0] %}
+      <button data-f="{{ c[0] }}">{{ c[1].label }} {{ n.size }}</button>
+      {%- endfor %}
+    </div>
+  </div>
+  <ol class="rows">
+  {%- for p in items %}
+    <li data-c="{{ p.category }}">
+      <a href="{{ p.url | relative_url }}" data-img="{{ p.cover | default: p.photos[0] }}">
+        <span class="no">{{ forloop.index | prepend: '00' | slice: -3, 3 }}</span>
+        <span class="tt">{{ p.title }}</span>
+        <span class="ct">{{ site.data.categories[p.category].label }}</span>
+        <span class="cnt">{{ p.photos.size }}</span>
+        <img class="mth" src="{{ p.cover | default: p.photos[0] }}" alt="" loading="lazy">
+      </a>
+    </li>
+  {%- endfor %}
+  </ol>
+  <img class="peek" alt="" aria-hidden="true">
+</section>
+<footer class="ft"><span>© {{ site.time | date: "%Y" }} INOU STUDIO</span><a href="{{ '/info/' | relative_url }}">촬영 안내 · 문의 →</a></footer>

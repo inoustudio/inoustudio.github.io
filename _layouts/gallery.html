@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="proj">
+  {%- assign body = content | strip %}
+  {%- if body != "" %}<div class="txt">{{ content }}</div>{% endif %}
+  <div class="photos">
+    {%- for ph in page.photos %}
+    <img src="{{ ph | relative_url }}" alt="{{ page.title }} 사진 {{ forloop.index }}" loading="{% if forloop.index > 2 %}lazy{% else %}eager{% endif %}" decoding="async">
+    {%- endfor %}
+  </div>
+</article>

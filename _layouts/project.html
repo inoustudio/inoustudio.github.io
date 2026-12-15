@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{%- assign list = site.projects | where: "category", page.category | sort: "date" | reverse -%}
+{%- for p in list -%}{%- if p.url == page.url -%}{%- assign i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign prev_i = i | minus: 1 -%}{%- assign next_i = i | plus: 1 -%}
+<article class="proj">
+  <header class="proj-hd">
+    <h1>{{ page.title }}</h1>
+    <p>{{ site.data.categories[page.category].ko }}{% if page.place and page.place != "" %} · {{ page.place }}{% endif %}</p>
+  </header>
+  {%- assign body = content | strip %}
+  {%- if body != "" %}<div class="txt">{{ content }}</div>{% endif %}
+  <div class="photos">
+    {%- for ph in page.photos %}
+    <img src="{{ ph | relative_url }}" alt="{{ page.title }} 사진 {{ forloop.index }}" loading="{% if forloop.index > 2 %}lazy{% else %}eager{% endif %}" decoding="async">
+    {%- endfor %}
+  </div>
+  <nav class="pn">
+    {%- if prev_i >= 0 %}{% assign pp = list[prev_i] %}<a class="prev" href="{{ pp.url | relative_url }}"><small>이전</small>{{ pp.title }}</a>{% else %}<span></span>{% endif %}
+    <a class="cta" href="{{ '/contact/' | relative_url }}">촬영 문의하기</a>
+    {%- if list[next_i] %}{% assign np = list[next_i] %}<a class="next" href="{{ np.url | relative_url }}"><small>다음</small>{{ np.title }}</a>{% else %}<span></span>{% endif %}
+  </nav>
+</article>

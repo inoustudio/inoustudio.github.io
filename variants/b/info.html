@@ -1,0 +1,30 @@
+---
+layout: base
+title: Info
+nav: info
+permalink: /info/
+---
+<section class="inf">
+  <div class="inf-a">
+    <h1>INOU<br>STUDIO</h1>
+    <p>in + out. 공간의 안과 밖, 사람의 안과 밖을 담는다는 뜻입니다. 대구·경북을 기반으로 건축·인테리어, 병원·기업, 행사를 촬영하고, 상담부터 보정까지 한 사람이 맡습니다.</p>
+  </div>
+  <dl class="inf-p">
+    <div><dt>Space</dt><dd><b>30만 원부터</b>공간 크기와 구성에 따라 견적 · 3~7일 내 전달 · 무료 수정 1회</dd></div>
+    <div><dt>Business</dt><dd><b>하프 4시간 80만 원 · 6시간 110만 원 · 데이 8시간 140만 원</b>하프 기준 의료진 프로필 3인, 진료 연출 6장면, 내·외부 사진 · 프로필 1인 5만 원, 연출 1장면 5만 원, 드론 외관 15만 원 추가</dd></div>
+    <div><dt>Event</dt><dd><b>원본형 2시간 25만 원 · 4시간 30만 원<br>보정형 2시간 35만 원 · 4시간 45만 원</b>원본형 3일 내, 보정형 5~7일 내 전달 · 6시간·8시간 행사 가능 · 드론 7일 전 예약</dd></div>
+    <div><dt>공통</dt><dd>모든 금액은 부가세 별도 · 대구 및 인근 지역 출장비 없음</dd></div>
+  </dl>
+  <div class="inf-c">
+    <h2>촬영 문의</h2>
+    <p>촬영 종류, 장소, 희망 날짜를 알려 주세요.</p>
+    {%- assign c = site.data.contact %}
+    <ul>
+      {%- if c.phone != "" %}<li><a href="tel:{{ c.phone | remove: '-' }}">{{ c.phone }}</a></li>{% endif %}
+      {%- if c.email != "" %}<li><a href="mailto:{{ c.email }}">{{ c.email }}</a></li>{% endif %}
+      {%- if c.kakao != "" %}<li><a href="{{ c.kakao }}">카카오톡 채널</a></li>{% endif %}
+      <li><a href="{{ c.instagram }}" target="_blank" rel="noopener">Instagram @inou_studio</a></li>
+      <li><a href="{{ c.blog }}" target="_blank" rel="noopener">blog.naver.com/inoustudio</a></li>
+    </ul>
+  </div>
+</section>

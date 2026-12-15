@@ -1,0 +1,63 @@
+---
+layout: base
+bodyclass: home
+---
+<section class="hero">
+  <img src="/images/house-saucer-2/03.jpg" alt="이노우스튜디오가 촬영한 카페 공간">
+  <div class="hero-t">
+    <h1>건축·인테리어, 병원, 행사<br>사진 촬영</h1>
+    <p>대구·경북 기반 촬영 스튜디오 이노우스튜디오</p>
+  </div>
+  <a class="hero-s" href="#about">↓</a>
+</section>
+
+<section class="stm" id="about">
+  <div class="stm-t">
+    <h2>상담부터 촬영, 보정까지<br>한 사람이 끝까지 맡습니다.</h2>
+    <p>현장을 직접 보고 촬영한 사람이 보정까지 해서 전달합니다. 처음 상담한 내용이 결과물까지 그대로 이어집니다.</p>
+  </div>
+  <ol class="stm-f">
+    <li><b>문의</b><span>촬영 종류, 장소, 날짜</span></li>
+    <li><b>견적</b><span>공간 크기·인원·시간 기준</span></li>
+    <li><b>일정 확정</b><span>촬영 내용 확인</span></li>
+    <li><b>촬영</b><span>현장 촬영</span></li>
+    <li><b>보정 후 전달</b><span>3~7일 내 전달</span></li>
+  </ol>
+</section>
+
+<section class="cats">
+  <header class="sec"><h2>세 가지 촬영</h2><p>공간, 병원·기업, 행사를 촬영합니다.</p></header>
+  <div class="cats-g">
+  {%- for c in site.data.featured.cats %}
+    <a class="cat" href="{{ '/work/' | relative_url }}#{{ c.key }}">
+      <img src="{{ c.image }}" alt="" loading="lazy">
+      <span class="cat-t"><b>{{ c.label }}</b><small>{{ c.ko }}</small></span>
+      <span class="cat-d"><span>{{ c.desc }}</span><em>{{ c.price }}</em></span>
+    </a>
+  {%- endfor %}
+  </div>
+</section>
+
+<section class="scn">
+  <header class="sec row"><h2>최근 작업</h2><div class="scn-b"><button class="pv" aria-label="이전">←</button><button class="nv" aria-label="다음">→</button><a href="{{ '/work/' | relative_url }}">전체 보기</a></div></header>
+  <div class="scn-s">
+  {%- for s in site.data.featured.scenes %}
+    {%- assign p = site.projects | where_exp: "x", "x.slug == s.slug" | first %}
+    <a class="scn-i" href="{{ p.url | relative_url }}"><img src="{{ s.image }}" alt="{{ p.title }}" loading="lazy"><span><small>{{ site.data.categories[p.category].label }}</small>{{ p.title }}</span></a>
+  {%- endfor %}
+  </div>
+</section>
+
+<section class="price" id="price">
+  <header class="sec"><h2>촬영 안내</h2><p>모든 금액은 부가세 별도입니다. 대구 및 인근 지역은 출장비가 없습니다.</p></header>
+  <div class="price-g">
+    <article><h3>Space</h3><p class="big">30만 원부터</p><p>공간 크기와 구성에 따라 견적을 안내해 드립니다.</p><ul><li>촬영 후 3~7일 내 전달</li><li>무료 수정 1회</li></ul></article>
+    <article><h3>Business</h3><p class="big">80만 원 <small>하프 4시간</small></p><p>6시간 110만 원 · 데이 8시간 140만 원</p><ul><li>하프 기준 의료진 프로필 3인, 진료 연출 6장면, 내·외부 사진</li><li>프로필 1인 5만 원 · 연출 1장면 5만 원 · 드론 외관 15만 원 추가</li><li>촬영 후 5~7일 내 전달</li></ul></article>
+    <article><h3>Event</h3><p class="big">25만 원부터 <small>2시간 이내</small></p><p>원본형 25만 · 30만 원 / 보정형 35만 · 45만 원 (2시간 · 4시간 이내)</p><ul><li>원본형 3일 내, 보정형 5~7일 내 전달</li><li>6시간·8시간 행사 가능</li><li>드론 촬영은 7일 전 예약</li></ul></article>
+  </div>
+</section>
+
+<a class="band" href="{{ '/contact/' | relative_url }}">
+  <img src="/images/busan-og9/08.jpg" alt="" loading="lazy">
+  <span><small>촬영 일정과 견적을 안내해 드립니다</small>촬영 문의하기 →</span>
+</a>

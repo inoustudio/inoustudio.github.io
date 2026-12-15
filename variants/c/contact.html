@@ -1,0 +1,20 @@
+---
+layout: base
+title: Contact
+permalink: /contact/
+---
+<section class="ct">
+  <div class="ct-t">
+    <h1>촬영 문의</h1>
+    <p>아래 내용을 함께 알려 주시면 견적을 빠르게 안내해 드립니다.</p>
+    <ol><li>촬영 종류 (공간 · 병원·기업 · 행사)</li><li>장소와 희망 날짜</li><li>공간 크기 또는 인원, 행사 시간</li><li>사진을 쓰실 곳</li></ol>
+  </div>
+  <div class="ct-l">
+    {%- assign c = site.data.contact %}
+    {%- if c.phone != "" %}<a href="tel:{{ c.phone | remove: '-' }}"><small>전화·문자</small>{{ c.phone }}</a>{% endif %}
+    {%- if c.kakao != "" %}<a href="{{ c.kakao }}"><small>카카오톡</small>채널 문의</a>{% endif %}
+    {%- if c.email != "" %}<a href="mailto:{{ c.email }}"><small>이메일</small>{{ c.email }}</a>{% endif %}
+    <a href="{{ c.instagram }}" target="_blank" rel="noopener"><small>Instagram</small>@inou_studio</a>
+    <a href="{{ c.blog }}" target="_blank" rel="noopener"><small>네이버 블로그</small>blog.naver.com/inoustudio</a>
+  </div>
+</section>

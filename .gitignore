@@ -1,0 +1,7 @@
+_site/
+.jekyll-cache/
+.bundle/
+vendor/
+variants/*/_projects/
+variants/*/_data/contact.yml
+variants/*/_data/categories.yml

@@ -1,0 +1,6 @@
+- { key: space, label: Space, url: / }
+- { key: event, label: Event, url: /event/ }
+- { key: business, label: Business, url: /business/ }
+- { key: landscape, label: Landscape, url: /landscape/ }
+- { key: about, label: About, url: /about/ }
+- { key: contact, label: Contact, url: /contact/ }

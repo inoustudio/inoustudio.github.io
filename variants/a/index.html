@@ -1,0 +1,59 @@
+---
+layout: base
+bodyclass: home
+---
+<section class="hero">
+  {%- for h in site.data.featured.hero %}
+  {%- assign p = site.projects | where_exp: "x", "x.slug == h.slug" | first %}
+  <figure class="slide{% if forloop.first %} on{% endif %}" data-title="{{ p.title }}" data-cat="{{ site.data.categories[p.category].label }}" data-url="{{ p.url | relative_url }}">
+    <img src="{{ h.image }}" alt="{{ p.title }}" {% unless forloop.first %}loading="lazy"{% endunless %}>
+  </figure>
+  {%- endfor %}
+  <div class="hero-cap">
+    <p class="hero-t">건축·인테리어, 병원, 행사 사진 촬영<br><span>대구·경북</span></p>
+    <a class="hero-p" href="#"><small></small><b></b></a>
+    <p class="hero-n"><b>01</b> / {{ site.data.featured.hero.size | prepend: '0' }}</p>
+  </div>
+</section>
+
+<section class="intro wrap">
+  <h1>공간의 안과 밖,<br>사람과 현장을 촬영합니다.</h1>
+  <p>이노우스튜디오는 대구·경북을 기반으로 활동하는 촬영 스튜디오입니다. 주거와 상업 공간, 병원과 기업, 공연과 행사까지 촬영하고 직접 보정해 전달합니다.</p>
+</section>
+
+<section class="sel wrap">
+  <header class="sec-h"><h2>Selected Work</h2><a href="{{ '/work/' | relative_url }}">전체 작업 보기 →</a></header>
+  <div class="sel-g">
+  {%- for w in site.data.featured.works %}
+    {%- assign p = site.projects | where_exp: "x", "x.slug == w.slug" | first %}
+    <a class="sel-i i{{ forloop.index }}" href="{{ p.url | relative_url }}">
+      <span class="ph"><img src="{{ w.image }}" alt="{{ p.title }}" loading="lazy"></span>
+      <span class="meta"><b>{{ p.title }}</b><small>{{ site.data.categories[p.category].label }}</small></span>
+    </a>
+  {%- endfor %}
+  </div>
+</section>
+
+<section class="svc wrap">
+  <header class="sec-h"><h2>Services</h2><a href="{{ '/studio/' | relative_url }}">촬영 안내 →</a></header>
+  <div class="svc-g">
+    <article><img src="/images/hwanggeum-taewang-honors/cover.jpg" alt="" loading="lazy"><h3>Space</h3><p>주거 · 상업 공간 · 쇼룸 · 사무실</p><p class="pr">기본 견적 30만 원부터</p></article>
+    <article><img src="/images/raydel-institute/10.jpg" alt="" loading="lazy"><h3>Business</h3><p>병원 · 기업 홍보 · 의료진·임직원 프로필</p><p class="pr">하프(4시간) 80만 원</p></article>
+    <article><img src="/images/daegu-citizens-orchestra/07.jpg" alt="" loading="lazy"><h3>Event</h3><p>기업 행사 · 세미나 · 공연 · 행사 기록</p><p class="pr">2시간 이내 25만 원부터</p></article>
+  </div>
+  <p class="vat">모든 금액은 부가세 별도입니다.</p>
+</section>
+
+<section class="cl wrap">
+  <header class="sec-h"><h2>Projects</h2></header>
+  {%- assign names = site.projects | map: "title" | uniq %}
+  <ul class="cl-l">{% for n in names %}<li>{{ n }}</li>{% endfor %}</ul>
+</section>
+
+<section class="cta">
+  <img src="/images/sarauts/04.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <p>촬영 일정과 견적을 안내해 드립니다.</p>
+    <a href="{{ '/contact/' | relative_url }}">촬영 문의하기 →</a>
+  </div>
+</section>

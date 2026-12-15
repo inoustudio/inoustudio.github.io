@@ -1,0 +1,22 @@
+---
+layout: base
+---
+{%- assign list = site.projects | sort: "date" | reverse -%}
+{%- for p in list -%}{%- if p.url == page.url -%}{%- assign i = forloop.index -%}{%- endif -%}{%- endfor -%}
+{%- assign nx = list[i] | default: list[0] -%}
+<section class="pj">
+  <header class="pj-h">
+    <p><a href="{{ '/work/' | relative_url }}">Work</a> / {{ site.data.categories[page.category].label }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="pj-m">{{ site.data.categories[page.category].ko }}{% if page.place and page.place != "" %} · {{ page.place }}{% endif %} · 사진 {{ page.photos.size }}장</p>
+  </header>
+  <div class="pj-g">
+  {%- for ph in page.photos %}
+    <img src="{{ ph }}" alt="{{ page.title }} {{ forloop.index }}" {% if forloop.index > 2 %}loading="lazy"{% endif %}>
+  {%- endfor %}
+  </div>
+  <div class="pj-n">
+    <a href="{{ '/work/' | relative_url }}">← 전체 작업</a>
+    <a href="{{ nx.url | relative_url }}"><small>다음 작업</small>{{ nx.title }} →</a>
+  </div>
+</section>

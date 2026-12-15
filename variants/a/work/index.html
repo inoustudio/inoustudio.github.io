@@ -1,0 +1,24 @@
+---
+layout: base
+title: Work
+nav: work
+---
+{%- assign items = site.projects | sort: "date" | reverse %}
+<section class="wk wrap">
+  <header class="pg-h"><h1>Work</h1>
+    <div class="tabs" role="tablist">
+      <button class="on" data-f="all">All <sup>{{ items.size }}</sup></button>
+      {%- for c in site.data.categories %}{% assign n = items | where: "category", c[0] %}
+      <button data-f="{{ c[0] }}">{{ c[1].label }} <sup>{{ n.size }}</sup></button>
+      {%- endfor %}
+    </div>
+  </header>
+  <div class="wk-g">
+  {%- for p in items %}
+    <a class="wk-i" data-c="{{ p.category }}" href="{{ p.url | relative_url }}">
+      <span class="ph"><img src="{{ p.cover | default: p.photos[0] }}" alt="{{ p.title }}" loading="lazy"></span>
+      <span class="meta"><b>{{ p.title }}</b><small>{{ site.data.categories[p.category].label }}</small></span>
+    </a>
+  {%- endfor %}
+  </div>
+</section>

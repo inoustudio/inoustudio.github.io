@@ -1,0 +1,9 @@
+<footer class="ft">
+  <p>© {{ site.time | date: "%Y" }} INOU STUDIO 이노우스튜디오 · 대구·경북</p>
+  <p class="ft-links">
+    <a href="{{ '/info/' | relative_url }}">촬영 안내</a>
+    <a href="{{ '/contact/' | relative_url }}">문의</a>
+    {%- if site.data.contact.instagram != "" %}<a href="{{ site.data.contact.instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+    {%- if site.data.contact.blog != "" %}<a href="{{ site.data.contact.blog }}" target="_blank" rel="noopener">Blog</a>{% endif %}
+  </p>
+</footer>

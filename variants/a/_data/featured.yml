@@ -1,0 +1,13 @@
+hero:
+  - { slug: daegu-apartment-hanssem, image: /images/daegu-apartment-hanssem/01.jpg }
+  - { slug: bottle-camp, image: /images/bottle-camp/01.jpg }
+  - { slug: paradise-city-collab, image: /images/paradise-city-collab/01.jpg }
+  - { slug: percussion-gonggam, image: /images/percussion-gonggam/19.jpg }
+  - { slug: daegu-jeil-eye, image: /images/daegu-jeil-eye/03.jpg }
+works:
+  - { slug: daegu-apartment-hanssem, image: /images/daegu-apartment-hanssem/05.jpg }
+  - { slug: busan-og9, image: /images/busan-og9/04.jpg }
+  - { slug: daegu-jeil-eye, image: /images/daegu-jeil-eye/17.jpg }
+  - { slug: sarauts, image: /images/sarauts/06.jpg }
+  - { slug: percussion-gonggam, image: /images/percussion-gonggam/09.jpg }
+  - { slug: kwangjuyo-icheon, image: /images/kwangjuyo-icheon/14.jpg }

@@ -1,0 +1,13 @@
+title: INOU STUDIO | 이노우스튜디오
+description: 대구·경북 기반 촬영 스튜디오. 건축·인테리어 공간 촬영, 병원·기업 홍보 촬영, 행사 촬영.
+url: "https://inoustudio.com"
+lang: ko
+variant: b
+collections:
+  projects:
+    output: true
+    permalink: /work/:name/
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+exclude: [_projects/README.md]

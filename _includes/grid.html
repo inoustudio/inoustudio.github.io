@@ -1,0 +1,10 @@
+{%- assign items = site.projects | where: "category", include.cat | sort: "date" | reverse -%}
+<section class="grid">
+  {%- for p in items %}
+  {%- assign cover = p.cover | default: p.photos[0] %}
+  <a class="card" href="{{ p.url | relative_url }}">
+    <span class="ph"><img src="{{ cover | relative_url }}" alt="{{ p.title }}" loading="{% if forloop.index > 4 %}lazy{% else %}eager{% endif %}" decoding="async"></span>
+    <span class="cap">{{ p.title }}</span>
+  </a>
+  {%- endfor %}
+</section>

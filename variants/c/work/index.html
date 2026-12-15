@@ -1,0 +1,21 @@
+---
+layout: base
+title: Work
+---
+{%- assign items = site.projects | sort: "date" | reverse %}
+<section class="wk">
+  <header class="wk-h"><h1>Work</h1>
+    <div class="tabs">
+      <button class="on" data-f="all">전체</button>
+      {%- for c in site.data.categories %}<button data-f="{{ c[0] }}">{{ c[1].label }}</button>{% endfor %}
+    </div>
+  </header>
+  <div class="wk-g">
+  {%- for p in items %}
+    <a class="wk-i" data-c="{{ p.category }}" href="{{ p.url | relative_url }}">
+      <img src="{{ p.cover | default: p.photos[0] }}" alt="{{ p.title }}" loading="lazy">
+      <span><small>{{ site.data.categories[p.category].label }} · {{ p.photos.size }}장</small>{{ p.title }}</span>
+    </a>
+  {%- endfor %}
+  </div>
+</section>
