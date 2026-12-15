@@ -3,7 +3,7 @@
   const onScroll = () => hd.classList.toggle('solid', !home || scrollY > innerHeight * 0.8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  const btn = document.querySelector('.hd-r'), menu = document.getElementById('menu');
+  const btn = document.querySelector('.mbtn'), menu = document.getElementById('menu');
   btn.addEventListener('click', () => {
     const open = menu.hidden; menu.hidden = !open;
     btn.setAttribute('aria-expanded', open); btn.textContent = open ? '닫기' : '메뉴';

@@ -14,7 +14,7 @@ permalink: /contact/
     {%- if c.phone != "" %}<a href="tel:{{ c.phone | remove: '-' }}"><small>전화·문자</small>{{ c.phone }}</a>{% endif %}
     {%- if c.kakao != "" %}<a href="{{ c.kakao }}"><small>카카오톡</small>채널 문의</a>{% endif %}
     {%- if c.email != "" %}<a href="mailto:{{ c.email }}"><small>이메일</small>{{ c.email }}</a>{% endif %}
-    <a href="{{ c.instagram }}" target="_blank" rel="noopener"><small>Instagram</small>@inou_studio</a>
-    <a href="{{ c.blog }}" target="_blank" rel="noopener"><small>네이버 블로그</small>blog.naver.com/inoustudio</a>
+    <a class="ic" href="{{ c.instagram }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor"/></svg><span><small>Instagram</small>@inou_studio</span></a>
+    <a class="ic" href="{{ c.blog }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="22" height="18" rx="4.5" fill="#03C75A"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8.6" font-weight="700" fill="#fff">blog</text></svg><span><small>네이버 블로그</small>blog.naver.com/inoustudio</span></a>
   </div>
 </section>
