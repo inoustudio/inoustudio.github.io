@@ -43,9 +43,9 @@
   }
   if ('IntersectionObserver' in window && !still2) {
     const groups = ['.stm-t p', '.sec p', '.sec .more', '.scn-b', '.cats-g', '.scn-s', '.band span', '.wk-g', '.inf-p > div', '.pj-n', '.pj-t'];
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.classList.add('in'); io.unobserve(t); setTimeout(() => t.classList.add('done'), 2600); } }), { rootMargin: '0px 0px -8% 0px' });
     const mark = (el, d) => { if (el.getBoundingClientRect().top < innerHeight * .92) return; el.classList.add('rv'); if (d) el.style.setProperty('--d', d + 's'); io.observe(el); };
-    const markH = (el, d) => { if (el.getBoundingClientRect().top < innerHeight * .92) return; el.classList.add('rv-h'); if (d) el.style.setProperty('--d', d + 's'); io.observe(el); };
+    const markH = (el, d) => { if (el.getBoundingClientRect().top < innerHeight * .92) return; el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map((h, k) => '<span class="ln" style="--k:' + k + '"><i>' + h + '</i></span>').join(''); el.classList.add('rv-h'); if (d) el.style.setProperty('--d', d + 's'); io.observe(el); };
     document.querySelectorAll('.stm h2, .sec h2').forEach(el => markH(el, 0));
     document.querySelectorAll('.stm-f li').forEach((el, k) => mark(el, .2 + k * .12));
     document.querySelectorAll('.cats-g .cat').forEach((el, k) => mark(el, k * .18));
@@ -55,9 +55,12 @@
     const pxs = [...document.querySelectorAll('.cat, .band')];
     if (pxs.length) {
       pxs.forEach(el => el.classList.add('px'));
-      let t2 = false;
-      const upd = () => { t2 = false; const vh = innerHeight; pxs.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return; const c = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); const amt = el.classList.contains('band') ? 7 : 4; el.style.setProperty('--py', (-c * amt).toFixed(2) + '%'); }); };
-      addEventListener('scroll', () => { if (!t2) { t2 = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+      // 목표 위치를 향해 조금씩 따라가도록 해서 스크롤이 끊겨도 사진은 부드럽게 움직입니다
+      const cur = pxs.map(() => null); let running = false;
+      const target = el => { const vh = innerHeight, r = el.getBoundingClientRect(); const c = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); return -Math.max(-1.2, Math.min(1.2, c)) * (el.classList.contains('band') ? 7 : 4); };
+      const step = () => { let moving = false; pxs.forEach((el, k) => { const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return; const t = target(el); if (cur[k] === null) cur[k] = t; const d = t - cur[k]; if (Math.abs(d) > .01) { cur[k] += d * .09; moving = true; } else cur[k] = t; el.style.setProperty('--py', cur[k].toFixed(3) + '%'); }); if (moving) requestAnimationFrame(step); else running = false; };
+      const kick = () => { if (!running) { running = true; requestAnimationFrame(step); } };
+      addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
     }
   }
 
@@ -135,7 +138,7 @@
         f.reset(); msg.textContent = '문의가 접수되었습니다. 확인 후 연락드리겠습니다.'; msg.className = 'qf-msg ok';
       } catch (err) {
         msg.textContent = '보내지 못했습니다. 잠시 후 다시 시도하시거나 인스타그램으로 문의해 주세요.'; msg.className = 'qf-msg err';
-      } finally { btn.disabled = false; btn.textContent = '문의 보내기'; }
+      } finally { btn.disabled = false; btn.innerHTML = '문의 보내기 <i>→</i>'; }
     });
   }
 }

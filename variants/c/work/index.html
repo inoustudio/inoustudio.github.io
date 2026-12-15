@@ -13,7 +13,7 @@ title: 포트폴리오
   {%- for p in items %}
     <a class="wk-i" data-c="{{ p.category }}"{% if p.category != "space" %} hidden{% endif %} href="{{ p.url | relative_url }}">
       <figure><img src="{{ p.cover | default: p.photos[0] }}" alt="{{ p.title }}" loading="lazy"></figure>
-      <span><small>{{ site.data.categories[p.category].label }} · {{ p.photos.size }}장</small>{{ p.title }}</span>
+      <span><small>{{ site.data.categories[p.category].label }}</small>{{ p.title }}</span>
     </a>
   {%- endfor %}
   </div>
