@@ -1,9 +1,12 @@
 ---
 layout: base
 ---
-{%- assign list = site.projects | sort: "date" | reverse -%}
-{%- for p in list -%}{%- if p.url == page.url -%}{%- assign i = forloop.index -%}{%- endif -%}{%- endfor -%}
-{%- assign nx = list[i] | default: list[0] -%}
+{%- assign list = site.projects | where: "category", page.category | sort: "date" | reverse -%}
+{%- assign n = list.size -%}
+{%- for p in list -%}{%- if p.url == page.url -%}{%- assign i0 = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign k = i0 | plus: 1 | modulo: n -%}{%- assign nx = list[k] -%}
+{%- assign k = i0 | minus: 1 | plus: n | modulo: n -%}{%- assign pv = list[k] -%}
+{%- if n >= 5 -%}{%- assign offs = "-2,-1,1,2" | split: "," -%}{%- elsif n == 4 -%}{%- assign offs = "-1,1,2" | split: "," -%}{%- elsif n == 3 -%}{%- assign offs = "-1,1" | split: "," -%}{%- else -%}{%- assign offs = "1" | split: "," -%}{%- endif -%}
 <section class="pj">
   <header class="pj-h">
     <p><a href="{{ '/work/' | relative_url }}">포트폴리오</a> / {{ site.data.categories[page.category].label }}</p>
@@ -15,8 +18,19 @@ layout: base
     <img src="{{ ph }}" alt="{{ page.title }} {{ forloop.index }}" {% if forloop.index > 2 %}loading="lazy"{% endif %}>
   {%- endfor %}
   </div>
-  <div class="pj-n">
-    <a href="{{ '/work/' | relative_url }}">← 포트폴리오</a>
-    <a href="{{ nx.url | relative_url }}"><small>다음 작업</small>{{ nx.title }} →</a>
+  {%- if n > 1 %}
+  <nav class="pj-n" aria-label="다른 작업">
+    <a class="pv" href="{{ pv.url | relative_url }}"><small>← 이전 작업</small>{{ pv.title }}</a>
+    <a class="ls" href="{{ '/work/' | relative_url }}#{{ page.category }}">목록</a>
+    <a class="nx" href="{{ nx.url | relative_url }}"><small>다음 작업 →</small>{{ nx.title }}</a>
+  </nav>
+  <div class="pj-t">
+    {%- for o in offs %}
+    {%- assign k = i0 | plus: o | plus: n | plus: n | modulo: n %}{%- assign q = list[k] %}
+    <a href="{{ q.url | relative_url }}"><figure><img src="{{ q.cover | default: q.photos[0] }}" alt="" loading="lazy"></figure><span>{{ q.title }}</span></a>
+    {%- endfor %}
   </div>
+  {%- else %}
+  <nav class="pj-n"><a class="ls" href="{{ '/work/' | relative_url }}#{{ page.category }}">← 포트폴리오</a></nav>
+  {%- endif %}
 </section>
