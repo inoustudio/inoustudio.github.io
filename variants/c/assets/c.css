@@ -31,7 +31,7 @@ h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.035em;line-height:1.2
 .menu-in>a i{margin-left:auto;font-style:normal;font-size:.7em;color:var(--mute);transition:transform .35s cubic-bezier(.2,.7,.1,1),color .25s}
 .menu-in>a:hover i{transform:translateX(6px);color:var(--ink)}
 .menu-in>a small{font-size:12px;color:var(--mute);font-weight:500;letter-spacing:.04em;min-width:22px}
-.menu-f{margin-top:28px}.menu-sns{display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:14px;color:var(--mute)}.menu-sns a{display:inline-flex;align-items:center;gap:10px}
+.menu-f{margin:32px 0 0;font-size:13px;line-height:1.7;color:var(--mute)}.menu-sns{display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:14px;color:var(--mute)}.menu-sns a{display:inline-flex;align-items:center;gap:10px}
 .menu:not([hidden]) .menu-in>*{animation:mIn .55s cubic-bezier(.2,.7,.1,1) both}
 .menu:not([hidden]) .menu-in>*:nth-child(2){animation-delay:.05s}.menu:not([hidden]) .menu-in>*:nth-child(3){animation-delay:.1s}.menu:not([hidden]) .menu-in>*:nth-child(4){animation-delay:.15s}.menu:not([hidden]) .menu-in>*:nth-child(5){animation-delay:.22s}
 @keyframes mIn{from{opacity:0;transform:translateY(16px)}}
