@@ -39,7 +39,7 @@ bodyclass: home
   <div class="cats-g">
   {%- for c in site.data.featured.cats %}
     <a class="cat" href="{{ '/info/' | relative_url }}#{{ c.key }}">
-      <img src="{{ c.image }}" alt="" loading="lazy"{% if c.pos %} style="object-position:{{ c.pos }}"{% endif %}>
+      <span class="cat-m"><img src="{{ c.image }}" alt="" loading="lazy"{% if c.pos %} style="object-position:{{ c.pos }}"{% endif %}></span>
       <span class="cat-t"><b>{{ c.label }}</b><small>{{ c.ko }}</small></span>
       <span class="cat-d"><span>{{ c.desc }}</span><em>{{ c.price }}</em></span>
     </a>
