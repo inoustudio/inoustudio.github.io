@@ -1,5 +1,7 @@
 ---
-title: "하우스소서2"
+redirect_from:
+  - /2-1
+title: 하우스소서
 category: space
 date: 2026-07-28
 place: ""
@@ -27,6 +29,4 @@ photos:
   - /images/house-saucer-2/20.jpg
   - /images/house-saucer-2/21.jpg
   - /images/house-saucer-2/22.jpg
-redirect_from:
-  - /2-1
 ---
