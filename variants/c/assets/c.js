@@ -131,6 +131,7 @@
       data._subject = '[홈페이지 문의] ' + (data['이름'] || '');
       data._template = 'table';
       data._captcha = 'false';
+      data['접수 시각 (한국)'] = new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short' });
       // 누르는 즉시 접수 안내를 보여 주고, 실제 전송은 뒤에서 이어서 합니다(keepalive: 페이지를 떠나도 전송 유지).
       const saved = [...f.elements].filter(el => el.name && el.name !== '_honey').map(el => [el, el.type === 'checkbox' ? el.checked : el.value]);
       f.reset(); msg.textContent = '문의가 접수되었습니다. 확인 후 연락드리겠습니다.'; msg.className = 'qf-msg ok';
