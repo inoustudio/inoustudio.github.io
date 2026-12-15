@@ -38,7 +38,7 @@
       <li>{% include sns.html label=true cls="ft-sns" %}</li>
     </ul>
   </div>
-  <p class="ft-c"><span>© {{ site.time | date: "%Y" }} INOU STUDIO. All rights reserved.</span><a href="{{ '/privacy/' | relative_url }}">개인정보처리방침</a></p>
+  <p class="ft-c"><span>© {{ site.time | date: "%Y" }} INOU STUDIO. All rights reserved.</span><span class="ft-l"><a href="{{ '/privacy/' | relative_url }}">개인정보처리방침</a><a href="{{ '/email-policy/' | relative_url }}">이메일무단수집거부</a></span></p>
 </footer>
 {%- unless page.permalink == '/contact/' %}
 <a class="fab" href="{{ '/contact/' | relative_url }}">촬영 문의 →</a>
