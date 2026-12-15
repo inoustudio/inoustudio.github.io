@@ -296,8 +296,8 @@ body:not(.home) .ft{margin-top:150px}
   .scn{padding-top:90px}.scn-s{padding:12px 16px 10px;scroll-padding:0 16px}.scn-i{flex-basis:78vw}
   .price{padding-top:90px}.x-price{grid-template-columns:1fr;padding:0 16px}
   .band{margin-top:100px;height:36vh;min-height:260px}
-  .band img{scale:1.04!important;translate:none!important}.band span{left:16px;bottom:30px}
-  .ft{padding:50px 16px 90px}.ft-in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:26px 16px}.ft-in>div:first-child{grid-column:1/-1}.ft-in ul:last-child{font-size:13px;word-break:break-all}
+  .band img{scale:1!important;translate:none!important;transition:none!important}.band span{left:16px;bottom:30px}
+  .ft{padding:50px 16px 90px}.ft-in{grid-template-columns:auto auto;justify-content:space-between;gap:26px 16px}.ft-in>div:first-child{grid-column:1/-1}.ft-in ul:last-child{font-size:13px;word-break:break-all}
   .wk,.pj{padding:96px 16px 0}.wk-g{grid-template-columns:1fr;gap:36px}
   .pj-g{grid-template-columns:1fr;gap:10px}.pj-g img,.pj-g>img:nth-child(3n+1):nth-last-child(2){height:auto}
   .pj-g.rows,.pj-r{gap:10px}.pj-r{flex-direction:column}.pj-r img{flex:none!important;width:100%}
@@ -324,8 +324,9 @@ body:not(.home) .ft{margin-top:150px}
 .rv-h .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .rv-h .ln>i{display:block;font-style:normal;transform:translate3d(0,105%,0);transition:transform 1.2s cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--d,0s) + var(--k,0) * .08s);will-change:transform}
 .rv-h.in .ln>i{transform:none}
-@keyframes hp-o{to{opacity:.55}}@keyframes hp-t{to{transform:translate3d(0,-70px,0);opacity:0}}
+@keyframes hp-m{to{transform:translate3d(0,28%,0)}}@keyframes hp-o{to{opacity:.55}}@keyframes hp-t{to{transform:translate3d(0,-70px,0);opacity:0}}
 @supports (animation-timeline:scroll()){@media(pointer:coarse) and (prefers-reduced-motion:no-preference){
+.hero-m{animation:hp-m linear both;animation-timeline:scroll(root);animation-range:0 86svh}
 .hero::before{animation:hp-o linear both;animation-timeline:scroll(root);animation-range:0 86svh}
 .hero-t{animation:hp-t linear both;animation-timeline:scroll(root);animation-range:0 55svh}}}
 @keyframes px-c{from{translate:0 -4%}to{translate:0 4%}}
