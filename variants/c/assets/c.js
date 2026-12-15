@@ -30,10 +30,25 @@
     const resume = () => { hero.classList.remove('paused'); run(); };
     document.addEventListener('visibilitychange', () => document.hidden ? pause() : resume());
     let went = false;
-    const go = () => { if (went) return; went = true; requestAnimationFrame(() => { document.documentElement.classList.add('ready'); show(0); }); };
+    const go = () => { if (went) return; went = true; requestAnimationFrame(() => { document.documentElement.classList.add('ready'); show(0); setTimeout(() => document.documentElement.classList.add('settled'), 2000); }); };
     const first = fs[0] && fs[0].querySelector('img');
     if (!first || first.complete) go(); else { first.addEventListener('load', go, { once: true }); setTimeout(go, 1500); }
   } else document.documentElement.classList.add('ready');
+
+  const still2 = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hero && !still2) {
+    let tk = false;
+    const par = () => { tk = false; const p = Math.min(Math.max(scrollY / hero.offsetHeight, 0), 1); hero.style.setProperty('--p', p.toFixed(3)); };
+    addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(par); } }, { passive: true }); par();
+  }
+  if ('IntersectionObserver' in window && !still2) {
+    const groups = ['.stm-t', '.stm-f', '.sec', '.cats-g', '.scn-s', '.band span', '.wk-g', '.inf-p > div', '.pj-n', '.pj-t'];
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    const mark = (el, d) => { if (el.getBoundingClientRect().top < innerHeight * .92) return; el.classList.add('rv'); if (d) el.style.setProperty('--d', d + 's'); io.observe(el); };
+    document.querySelectorAll('.cats-g .cat').forEach((el, k) => mark(el, k * .12));
+    document.querySelectorAll('.scn-i').forEach((el, k) => mark(el, Math.min(k, 3) * .1));
+    groups.forEach(g => document.querySelectorAll(g).forEach(el => { if (!el.querySelector('.cat, .scn-i')) mark(el, 0); }));
+  }
 
   const s = document.querySelector('.scn-s');
   if (s) {

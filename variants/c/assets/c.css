@@ -52,7 +52,8 @@ h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.035em;line-height:1.2
 .ready .hero-t h1 i{transform:none}
 .ready .hero-t p{opacity:.9;transform:none}
 .hero-n{position:absolute;z-index:2;left:40px;right:120px;bottom:44px;display:flex;gap:28px;transition:opacity 1s .9s}
-.ready .hero-n{opacity:1}
+.ready .hero-n{opacity:calc(1 - var(--p,0)*1.6)}
+.settled .hero-n{transition:none}
 .hero-n button{flex:0 1 180px;text-align:left;color:#fff;padding:10px 0 0;font-size:13px;font-weight:500;letter-spacing:.02em;opacity:.55;transition:opacity .3s}
 .hero-n button:hover,.hero-n button.on{opacity:1}
 .hero-n b{font-weight:500}
@@ -274,4 +275,14 @@ body:not(.home) .ft{margin-top:150px}
   .ct{grid-template-columns:1fr;padding:100px 16px 0;gap:36px}.qf{padding:22px 18px}.qf-r{grid-template-columns:1fr}
   .fab{display:block;right:14px;bottom:14px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.hero-f img{transform:none!important}}
+/* 사진 카드 모서리 */
+.cat,.scn-i figure,.pj-t figure,.wk-i img{border-radius:6px}
+/* 첫 화면 스크롤 효과 */
+.hero-m{transform:translate3d(0,calc(var(--p,0)*28%),0);will-change:transform}
+.hero::before{content:"";position:absolute;inset:0;z-index:2;background:#0d0d0c;opacity:calc(var(--p,0)*.55);pointer-events:none}
+.hero-t,.hero-n,.hero-s{transform:translate3d(0,calc(var(--p,0)*-70px),0);opacity:calc(1 - var(--p,0)*1.6)}
+.hero-t,.hero-n,.hero-s{z-index:3}
+/* 내려가며 나타나기 */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.1,1),transform .9s cubic-bezier(.2,.7,.1,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.hero-f img{transform:none!important}.hero-m,.hero-t,.hero-n,.hero-s{transform:none!important}.rv{opacity:1;transform:none}}
