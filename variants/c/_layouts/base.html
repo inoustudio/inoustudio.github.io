@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 {% include head.html %}
-<link rel="stylesheet" href="{{ '/assets/c.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/c.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <script>document.documentElement.className="js"</script>
 </head>
 <body class="{{ page.bodyclass }}">
@@ -40,6 +40,6 @@
   <p class="ft-c">© {{ site.time | date: "%Y" }} INOU STUDIO. All rights reserved.</p>
 </footer>
 <a class="fab" href="{{ '/contact/' | relative_url }}">촬영 문의 →</a>
-<script src="{{ '/assets/c.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/c.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>
