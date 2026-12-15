@@ -120,31 +120,46 @@
   const f = document.getElementById('qf');
   if (f) {
     const msg = f.querySelector('.qf-msg'), btn = f.querySelector('button');
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const label = {
+      idle: '문의 보내기<i>→</i>',
+      sending: '<span class="qf-sp" aria-hidden="true"></span>보내는 중',
+      sent: '<svg class="qf-ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.2 3.1L13 4.9"/></svg>접수 완료'
+    };
+    const setBtn = st => { btn.className = st === 'idle' ? '' : 'is-' + st; btn.innerHTML = '<span class="qf-b qf-a">' + label[st] + '</span>'; };
+    const say = (t, cls) => { msg.classList.remove('show'); msg.textContent = t; msg.className = 'qf-msg ' + cls; void msg.offsetWidth; msg.classList.add('show'); };
+    let busy = false;
     f.addEventListener('submit', async e => {
       e.preventDefault();
-      if (!f.checkValidity()) { msg.textContent = '* 표시된 항목을 모두 채우고 개인정보 수집에 동의해 주세요.'; msg.className = 'qf-msg err'; f.reportValidity(); return; }
+      if (busy) return;
+      if (!f.checkValidity()) { say('* 표시된 항목을 모두 채우고 개인정보 수집에 동의해 주세요.', 'err'); f.reportValidity(); return; }
       if (f._honey.value) return;
       const to = f.dataset.tu && f.dataset.td ? f.dataset.tu + '\u0040' + f.dataset.td : '';
-      if (!to) { msg.textContent = '문의 양식을 연결하는 중입니다. 잠시 인스타그램이나 블로그로 문의해 주세요.'; msg.className = 'qf-msg err'; return; }
+      if (!to) { say('문의 양식을 연결하는 중입니다. 잠시 인스타그램이나 블로그로 문의해 주세요.', 'err'); return; }
       const data = Object.fromEntries(new FormData(f));
       delete data._honey;
       data._subject = '[홈페이지 문의] ' + (data['이름'] || '');
       data._template = 'table';
       data._captcha = 'false';
       data['접수 시각 (한국)'] = new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short' });
-      // 누르는 즉시 접수 안내를 보여 주고, 실제 전송은 뒤에서 이어서 합니다(keepalive: 페이지를 떠나도 전송 유지).
       const saved = [...f.elements].filter(el => el.name && el.name !== '_honey').map(el => [el, el.type === 'checkbox' ? el.checked : el.value]);
-      f.reset(); msg.textContent = '문의가 접수되었습니다. 확인 후 연락드리겠습니다.'; msg.className = 'qf-msg ok';
-      btn.disabled = true; setTimeout(() => { btn.disabled = false; }, 3000);
-      try {
-        const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || r.status);
-      } catch (err) {
+      const fail = () => {
         saved.forEach(([el, v]) => { if (el.type === 'checkbox') el.checked = v; else el.value = v; });
-        msg.textContent = '전송이 완료되지 않았습니다. 작성하신 내용은 그대로 두었으니 다시 보내 주시거나 인스타그램으로 문의해 주세요.'; msg.className = 'qf-msg err';
-        btn.disabled = false;
-      }
+        setBtn('idle'); busy = false;
+        say('전송이 완료되지 않았습니다. 작성하신 내용은 그대로 두었으니 다시 보내 주시거나 인스타그램으로 문의해 주세요.', 'err');
+      };
+      busy = true; btn.style.minWidth = btn.offsetWidth + 'px'; msg.classList.remove('show');
+      setBtn('sending');
+      // 실제 전송은 뒤에서 계속 진행합니다(keepalive: 페이지를 떠나도 전송 유지).
+      const sending = fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+        .then(async r => { const j = await r.json().catch(() => ({})); return r.ok && j.success !== 'false' && j.success !== false; })
+        .catch(() => false);
+      const early = await Promise.race([sending, wait(1000).then(() => null)]);
+      if (early === false) return fail();
+      f.classList.add('qf-fade'); await wait(350); f.reset(); f.classList.remove('qf-fade');
+      setBtn('sent'); say('문의가 접수되었습니다. 확인 후 연락드리겠습니다.', 'ok');
+      const back = setTimeout(() => { setBtn('idle'); btn.style.minWidth = ''; busy = false; }, 3500);
+      if (early === null && !(await sending)) { clearTimeout(back); fail(); }
     });
   }
 }
