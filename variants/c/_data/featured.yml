@@ -10,3 +10,18 @@ scenes:
   - { slug: raydel-institute, image: /images/raydel-institute/10.jpg }
   - { slug: daegu-citizens-orchestra, image: /images/daegu-citizens-orchestra/07.jpg }
   - { slug: house-saucer, image: /images/house-saucer/04.jpg }
+
+# 첫 화면에서 차례로 바뀌는 사진 (가로 사진 권장)
+hero:
+  - label: 공간
+    title: 하우스소서2
+    image: /images/house-saucer-2/03.jpg
+  - label: 병원·기업
+    title: 레이델연구원
+    image: /images/raydel-institute/08.jpg
+  - label: 학교·기관
+    title: 약목초등학교
+    image: /images/yakmok-elementary/04.jpg
+  - label: 행사
+    title: 2025 광주 세계양궁선수권대회
+    image: /images/gwangju-archery-2025/05.jpg

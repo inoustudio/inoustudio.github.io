@@ -10,6 +10,30 @@
     document.body.classList.toggle('menu-open', open); document.body.style.overflow = open ? 'hidden' : '';
   });
 
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    const fs = [...hero.querySelectorAll('.hero-f')], bs = [...hero.querySelectorAll('.hero-n button')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, DUR = 6000;
+    let cur = 0, t = null, left = DUR, started = 0;
+    hero.style.setProperty('--dur', DUR / 1000 + 's');
+    const show = i => {
+      cur = (i + fs.length) % fs.length;
+      fs.forEach((f, k) => f.classList.toggle('on', k === cur));
+      bs.forEach((b, k) => { b.classList.remove('on'); if (k === cur) { void b.offsetWidth; b.classList.add('on'); } });
+      const nx = fs[(cur + 1) % fs.length].querySelector('img'); nx.loading = 'eager';
+      left = DUR; run();
+    };
+    const run = () => { clearTimeout(t); if (still || fs.length < 2) return; started = Date.now(); t = setTimeout(() => show(cur + 1), left); };
+    bs.forEach((b, k) => b.addEventListener('click', () => show(k)));
+    const pause = () => { clearTimeout(t); left -= Date.now() - started; hero.classList.add('paused'); };
+    const resume = () => { hero.classList.remove('paused'); run(); };
+    document.addEventListener('visibilitychange', () => document.hidden ? pause() : resume());
+    let went = false;
+    const go = () => { if (went) return; went = true; requestAnimationFrame(() => { document.documentElement.classList.add('ready'); show(0); }); };
+    const first = fs[0] && fs[0].querySelector('img');
+    if (!first || first.complete) go(); else { first.addEventListener('load', go, { once: true }); setTimeout(go, 1500); }
+  } else document.documentElement.classList.add('ready');
+
   const s = document.querySelector('.scn-s');
   if (s) {
     const step = () => s.querySelector('.scn-i').offsetWidth + 14;

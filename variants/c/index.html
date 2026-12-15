@@ -3,12 +3,21 @@ layout: base
 bodyclass: home
 ---
 <section class="hero">
-  <img src="/images/house-saucer-2/03.jpg" alt="이노우스튜디오가 촬영한 카페 공간">
+  <div class="hero-m">
+    {%- for h in site.data.featured.hero %}
+    <figure class="hero-f{% if forloop.first %} on{% endif %}"><img src="{{ h.image }}" alt="{{ h.title }}"{% unless forloop.first %} loading="lazy"{% endunless %}></figure>
+    {%- endfor %}
+  </div>
   <div class="hero-t">
-    <h1>공간과 사람,<br>그리고 현장을 촬영합니다.</h1>
+    <h1><span><i>공간과 사람,</i></span><span><i>그리고 현장을 촬영합니다.</i></span></h1>
     <p>건축·인테리어 · 병원·기업 · 학교·기관 · 행사 &nbsp;|&nbsp; 대구·경북 기반 이노우스튜디오</p>
   </div>
-  <a class="hero-s" href="#about">↓</a>
+  <div class="hero-n">
+    {%- for h in site.data.featured.hero %}
+    <button data-i="{{ forloop.index0 }}" aria-label="{{ h.label }} 사진 보기"><b>{{ h.label }}</b><span><i></i></span></button>
+    {%- endfor %}
+  </div>
+  <a class="hero-s" href="#about" aria-label="아래로">↓</a>
 </section>
 
 <section class="stm" id="about">
@@ -43,7 +52,7 @@ bodyclass: home
   <div class="scn-s">
   {%- for s in site.data.featured.scenes %}
     {%- assign p = site.projects | where_exp: "x", "x.slug == s.slug" | first %}
-    <a class="scn-i" href="{{ p.url | relative_url }}"><img src="{{ s.image }}" alt="{{ p.title }}" loading="lazy"><span><small>{{ site.data.categories[p.category].label }}</small>{{ p.title }}</span></a>
+    <a class="scn-i" href="{{ p.url | relative_url }}"><figure><img src="{{ s.image }}" alt="{{ p.title }}" loading="lazy"></figure><span><small>{{ site.data.categories[p.category].label }}</small>{{ p.title }}</span></a>
   {%- endfor %}
   </div>
 </section>
