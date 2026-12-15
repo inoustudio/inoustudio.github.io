@@ -224,7 +224,7 @@ h1,h2,h3{margin:0;font-family:var(--disp);letter-spacing:-.035em;line-height:1.2
 .inf-a h1{font-size:clamp(38px,4.2vw,60px)}
 .inf-a p{color:#444;margin:26px 0 0;max-width:400px;font-size:15px}
 .inf-a .note{color:var(--mute);font-size:14px}
-.inf-a{align-self:start;position:sticky;top:110px}.inf-a .crumb{line-height:1;margin-top:-1px}
+.inf-a{align-self:start;position:sticky;top:110px}
 .inf-p{margin:0;border-top:1px solid var(--ink)}
 .inf-p>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--line);scroll-margin-top:90px}
 .inf-p dt{font-family:var(--disp);font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
