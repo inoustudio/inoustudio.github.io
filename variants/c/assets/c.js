@@ -13,7 +13,7 @@
   const hero = document.querySelector('.hero');
   if (hero) {
     const fs = [...hero.querySelectorAll('.hero-f')], bs = [...hero.querySelectorAll('.hero-n button')];
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, DUR = 6000;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, DUR = 5000;
     let cur = 0, t = null, left = DUR, started = 0;
     hero.style.setProperty('--dur', DUR / 1000 + 's');
     const show = i => {
