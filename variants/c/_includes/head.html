@@ -6,9 +6,9 @@ var K="inou-y:"+location.pathname;addEventListener("pagehide",function(){try{ses
 var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload"||location.hash||!("scrollRestoration" in history))return;
 var y=0;try{y=+sessionStorage.getItem(K)||0}catch(e){}history.scrollRestoration="manual";
 var go=function(){var max=document.documentElement.scrollHeight-innerHeight;var from=Math.min(y,max);if(from<2||matchMedia("(prefers-reduced-motion: reduce)").matches){scrollTo({top:0,behavior:"instant"});return}
-scrollTo({top:from,behavior:"instant"});var dur=Math.min(1200,500+from*.2),t0=0,stop=false,halt=function(){stop=true};
+scrollTo({top:from,behavior:"instant"});var dur=Math.min(1100,450+from*.18),t0=0,stop=false,halt=function(){stop=true};
 ["wheel","touchstart","keydown","mousedown"].forEach(function(e){addEventListener(e,halt,{once:true,passive:true})});
-var e=function(t){return .6*t*t+.4*t*t*t};
+var B=function(a,b,t){return 3*a*(1-t)*(1-t)*t+3*b*(1-t)*t*t+t*t*t},e=function(x){var lo=0,hi=1,m;for(var i=0;i<20;i++){m=(lo+hi)/2;if(B(.5,.2,m)<x)lo=m;else hi=m}return B(0,1,m)};
 setTimeout(function(){requestAnimationFrame(function f(now){if(stop)return;if(!t0)t0=now;var t=Math.min(1,(now-t0)/dur);scrollTo({top:from*(1-e(t)),behavior:"instant"});if(t<1)requestAnimationFrame(f)})},250)};
 if(document.readyState==="loading")addEventListener("DOMContentLoaded",go);else go();
 addEventListener("load",function(){history.scrollRestoration="auto"})})()</script>
