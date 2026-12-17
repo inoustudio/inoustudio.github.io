@@ -134,6 +134,8 @@
     s.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }
 
+  // PC에서는 촬영 안내가 한 화면에 다 보이므로 촬영 분야를 눌러도 해당 위치로 내려가지 않게 합니다
+  document.querySelectorAll('a.cat').forEach(a => a.addEventListener('click', () => { if (matchMedia('(min-width: 901px)').matches) a.href = a.href.split('#')[0]; }));
   const tabs = [...document.querySelectorAll('.tabs button')];
   const filt = f => { tabs.forEach(t => t.classList.toggle('on', t.dataset.f === f)); document.querySelectorAll('.wk-i').forEach(el => el.hidden = f !== 'all' && el.dataset.c !== f); };
   tabs.forEach(b => b.addEventListener('click', () => filt(b.dataset.f)));

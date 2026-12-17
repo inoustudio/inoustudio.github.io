@@ -5,7 +5,6 @@ cats:
 scenes:
   # 톤 순서: 밝은 흰 공간 → 따뜻한 나무 → 낮 외관 → 저녁·밤 (끝에서 다시 처음으로 이어짐)
   - { slug: hwanggeum-taewang-honors, image: /images/hwanggeum-taewang-honors/22.jpg }
-  - { slug: denu-showroom-2, image: /images/denu-showroom-2/02.jpg }
   - { slug: raydel-institute, image: /images/raydel-institute/07.jpg }
   - { slug: changeup-ground, image: /images/changeup-ground/11.jpg }
   - { slug: daegu-apartment-hanssem, image: /images/daegu-apartment-hanssem/01.jpg }
@@ -13,10 +12,11 @@ scenes:
   - { slug: paradise-city-collab, image: /images/paradise-city-collab/01.jpg }
   - { slug: daegu-jeil-eye, image: /images/daegu-jeil-eye/03.jpg }
   - { slug: kwangjuyo-icheon, image: /images/kwangjuyo-icheon/01.jpg }
-  - { slug: sarauts, image: /images/sarauts/06.jpg }
   - { slug: bottle-camp, image: /images/bottle-camp/05.jpg }
   - { slug: busan-og9, image: /images/busan-og9/04.jpg }
   - { slug: daegu-citizens-orchestra, image: /images/daegu-citizens-orchestra/09.jpg }
+  - { slug: jinhae-maeum-concert, image: /images/jinhae-maeum-concert/cover.jpg }
+  - { slug: daegu-concert, image: /images/daegu-concert/cover.jpg }
 
 # 첫 화면에서 차례로 바뀌는 사진 (가로 사진 권장)
 hero:
