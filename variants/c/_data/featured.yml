@@ -3,19 +3,20 @@ cats:
   - { key: business, label: Business, ko: 병원·기업 촬영, desc: "병원 · 기업 · 기관 홍보 · 프로필", price: "하프 4시간 80만 원", image: /images/daegu-jeil-eye/25.jpg, pos: "64% 50%" }
   - { key: event, label: Event, ko: 행사 촬영, desc: "기업 행사 · 세미나 · 공연 · 행사 기록", price: "2시간 이내 25만 원부터", image: /images/percussion-gonggam/19.jpg }
 scenes:
+  # 톤 순서: 밝은 흰 공간 → 따뜻한 나무 → 낮 외관 → 저녁·밤 (끝에서 다시 처음으로 이어짐)
   - { slug: hwanggeum-taewang-honors, image: /images/hwanggeum-taewang-honors/22.jpg }
-  - { slug: busan-og9, image: /images/busan-og9/04.jpg }
-  - { slug: bottle-camp, image: /images/bottle-camp/05.jpg }
-  - { slug: sarauts, image: /images/sarauts/06.jpg }
-  - { slug: daegu-jeil-eye, image: /images/daegu-jeil-eye/03.jpg }
-  - { slug: paradise-city-collab, image: /images/paradise-city-collab/01.jpg }
-  - { slug: daegu-apartment-hanssem, image: /images/daegu-apartment-hanssem/01.jpg }
-  - { slug: kwangjuyo-icheon, image: /images/kwangjuyo-icheon/01.jpg }
-  - { slug: raydel-institute, image: /images/raydel-institute/07.jpg }
   - { slug: denu-showroom-2, image: /images/denu-showroom-2/02.jpg }
-  - { slug: daegu-citizens-orchestra, image: /images/daegu-citizens-orchestra/09.jpg }
+  - { slug: raydel-institute, image: /images/raydel-institute/07.jpg }
   - { slug: changeup-ground, image: /images/changeup-ground/11.jpg }
+  - { slug: daegu-apartment-hanssem, image: /images/daegu-apartment-hanssem/01.jpg }
   - { slug: house-saucer-2, image: /images/house-saucer-2/08.jpg }
+  - { slug: paradise-city-collab, image: /images/paradise-city-collab/01.jpg }
+  - { slug: daegu-jeil-eye, image: /images/daegu-jeil-eye/03.jpg }
+  - { slug: kwangjuyo-icheon, image: /images/kwangjuyo-icheon/01.jpg }
+  - { slug: sarauts, image: /images/sarauts/06.jpg }
+  - { slug: bottle-camp, image: /images/bottle-camp/05.jpg }
+  - { slug: busan-og9, image: /images/busan-og9/04.jpg }
+  - { slug: daegu-citizens-orchestra, image: /images/daegu-citizens-orchestra/09.jpg }
 
 # 첫 화면에서 차례로 바뀌는 사진 (가로 사진 권장)
 hero:

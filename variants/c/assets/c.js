@@ -50,7 +50,7 @@
     document.querySelectorAll('.stm h2, .sec h2').forEach(el => markH(el, 0));
     document.querySelectorAll('.stm-f li').forEach((el, k) => mark(el, .2 + k * .12));
     document.querySelectorAll('.cats-g .cat').forEach((el, k) => mark(el, k * .18));
-    document.querySelectorAll('.scn-i').forEach((el, k) => mark(el, Math.min(k, 3) * .15));
+    document.querySelectorAll('.scn-i:not([data-clone])').forEach((el, k) => mark(el, Math.min(k, 3) * .15));
     groups.forEach(g => document.querySelectorAll(g).forEach(el => { if (!el.querySelector('.cat, .scn-i')) mark(el, .25); }));
     // 사진이 스크롤보다 천천히 움직이는 효과
     const pxs = [...document.querySelectorAll('.cat, .band')];
@@ -85,19 +85,29 @@
       const tick = now => {
         const t = Math.min(1, (now - t0) / dur);
         s.scrollLeft = from + d * h(t);
-        if (t < 1) anim = requestAnimationFrame(tick); else s.classList.remove('drag');
+        if (t < 1) anim = requestAnimationFrame(tick); else { s.classList.remove('drag'); wrap(); }
       };
       anim = requestAnimationFrame(tick);
     };
     const snapTo = x => { const w = step(); return Math.round(x / w) * w; };
-    document.querySelector('.scn .pv').onclick = () => glide(snapTo(s.scrollLeft) - step());
-    document.querySelector('.scn .nv').onclick = () => glide(snapTo(s.scrollLeft) + step());
+    // 끝없이 이어지게: 같은 목록을 세 번 깔고, 가운데 묶음을 벗어나면 같은 모양의 위치로 몰래 옮깁니다
+    const loopN = s.querySelectorAll('.scn-i:not([data-clone])').length;
+    const setW = () => loopN * step();
+    const wrap = () => { const W = setW(); if (!loopN || !W) return 0; let dx = 0; if (s.scrollLeft < W * .5) dx = W; else if (s.scrollLeft > W * 1.5) dx = -W; if (dx) s.scrollLeft += dx; return dx; };
+    if (loopN && s.querySelector('[data-clone]')) {
+      const home = () => { s.style.scrollSnapType = 'none'; s.scrollLeft = setW(); s.style.scrollSnapType = ''; };
+      home(); addEventListener('load', home); addEventListener('resize', () => { s.style.scrollSnapType = 'none'; s.scrollLeft = snapTo(s.scrollLeft); s.style.scrollSnapType = ''; wrap(); });
+      let idle; const settle = () => { if (!down && !s.classList.contains('drag')) { s.style.scrollSnapType = 'none'; wrap(); s.style.scrollSnapType = ''; } };
+      s.addEventListener('scroll', () => { clearTimeout(idle); idle = setTimeout(settle, 140); }, { passive: true });
+    }
+    document.querySelector('.scn .pv').onclick = () => { cancelAnimationFrame(anim); wrap(); glide(snapTo(s.scrollLeft) - step()); };
+    document.querySelector('.scn .nv').onclick = () => { cancelAnimationFrame(anim); wrap(); glide(snapTo(s.scrollLeft) + step()); };
     // 마우스로 끌어서 넘기기
     let down = false, moved = false, x0 = 0, l0 = 0, pts = [];
     s.addEventListener('dragstart', e => e.preventDefault());
     s.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      cancelAnimationFrame(anim);
+      cancelAnimationFrame(anim); s.classList.remove('drag'); wrap();
       down = true; moved = false; x0 = e.clientX; l0 = s.scrollLeft; pts = [[performance.now(), e.clientX]];
     });
     addEventListener('pointermove', e => {
