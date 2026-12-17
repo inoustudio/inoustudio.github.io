@@ -45,8 +45,10 @@
   if ('IntersectionObserver' in window && !still2) {
     const groups = ['.stm-t p', '.sec p', '.sec .more', '.scn-b', '.cats-g', '.scn-s', '.band span', '.wk-g', '.inf-p > div', '.pj-n', '.pj-t'];
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.classList.add('in'); io.unobserve(t); setTimeout(() => t.classList.add('done'), 2600); } }), { rootMargin: '0px 0px -8% 0px' });
-    const mark = (el, d) => { if (el.getBoundingClientRect().top < innerHeight * .92) return; el.classList.add('rv'); if (d) el.style.setProperty('--d', d + 's'); io.observe(el); };
-    const markH = (el, d) => { if (el.getBoundingClientRect().top < innerHeight * .92) return; el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map((h, k) => '<span class="ln" style="--k:' + k + '"><i>' + h + '</i></span>').join(''); el.classList.add('rv-h'); if (d) el.style.setProperty('--d', d + 's'); io.observe(el); };
+    // 맨 위에서 열 때 첫 화면에 보이는 것은 그대로 두고, 새로고침으로 중간 위치에서 열릴 때는 보이는 부분도 다시 떠오르게 합니다
+    const skip = el => { const r = el.getBoundingClientRect(); return r.bottom < 0 || (r.top < innerHeight * .92 && scrollY < 40); };
+    const mark = (el, d) => { if (skip(el)) return; el.classList.add('rv'); if (d) el.style.setProperty('--d', d + 's'); el.getBoundingClientRect(); io.observe(el); };
+    const markH = (el, d) => { if (skip(el)) return; el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map((h, k) => '<span class="ln" style="--k:' + k + '"><i>' + h + '</i></span>').join(''); el.classList.add('rv-h'); if (d) el.style.setProperty('--d', d + 's'); el.getBoundingClientRect(); io.observe(el); };
     document.querySelectorAll('.stm h2, .sec h2').forEach(el => markH(el, 0));
     document.querySelectorAll('.stm-f li').forEach((el, k) => mark(el, .2 + k * .12));
     document.querySelectorAll('.cats-g .cat').forEach((el, k) => mark(el, k * .18));

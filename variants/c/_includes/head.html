@@ -1,6 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.querySelector("meta[name=viewport]").content="width=device-width, initial-scale=1, maximum-scale=1"</script>
+<script>/* 새로고침하면 맨 위에서 다시 시작 (뒤로 가기는 보던 위치 유지) */(function(){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload"||location.hash||!("scrollRestoration" in history))return;history.scrollRestoration="manual";scrollTo(0,0);addEventListener("load",function(){scrollTo(0,0);setTimeout(function(){history.scrollRestoration="auto"},0)})})()</script>
 <meta name="robots" content="noindex">
 <title>{% if page.title %}{{ page.title }} | {% endif %}INOU STUDIO 이노우스튜디오</title>
 <meta name="description" content="{{ page.description | default: site.description }}">
