@@ -68,29 +68,58 @@
   const s = document.querySelector('.scn-s');
   if (s) {
     const step = () => s.querySelector('.scn-i').offsetWidth + 14;
-    document.querySelector('.scn .pv').onclick = () => s.scrollBy({ left: -step(), behavior: 'smooth' });
-    document.querySelector('.scn .nv').onclick = () => s.scrollBy({ left: step(), behavior: 'smooth' });
+    // 부드럽게 미끄러지다 멈추는 이동 (끝으로 갈수록 천천히)
+    let anim = 0;
+    // v0: 손을 놓을 때의 속도(px/ms). 그 속도에서 이어서 시작해 끝에서 멈추는 곡선이라 놓는 순간 튀지 않음
+    const glide = (to, v0) => {
+      cancelAnimationFrame(anim);
+      const max = s.scrollWidth - s.clientWidth;
+      to = Math.max(0, Math.min(max, to));
+      const from = s.scrollLeft, d = to - from, t0 = performance.now();
+      if (Math.abs(d) < 1) { s.classList.remove('drag'); return; }
+      let dur = Math.min(1000, Math.max(650, Math.abs(d) * 1.2));
+      if (v0 && v0 * Math.sign(d) > 0) dur = Math.max(420, Math.min(dur, 3 * Math.abs(d) / Math.abs(v0)));
+      const m = v0 == null ? 1.6 : Math.max(0, Math.min(3, (v0 * Math.sign(d)) * dur / Math.abs(d)));
+      const h = t => m * t + (3 - 2 * m) * t * t + (m - 2) * t * t * t;
+      s.classList.add('drag');
+      const tick = now => {
+        const t = Math.min(1, (now - t0) / dur);
+        s.scrollLeft = from + d * h(t);
+        if (t < 1) anim = requestAnimationFrame(tick); else s.classList.remove('drag');
+      };
+      anim = requestAnimationFrame(tick);
+    };
+    const snapTo = x => { const w = step(); return Math.round(x / w) * w; };
+    document.querySelector('.scn .pv').onclick = () => glide(snapTo(s.scrollLeft) - step());
+    document.querySelector('.scn .nv').onclick = () => glide(snapTo(s.scrollLeft) + step());
     // 마우스로 끌어서 넘기기
-    let down = false, moved = false, x0 = 0, l0 = 0, lastX = 0, lastT = 0, v = 0;
+    let down = false, moved = false, x0 = 0, l0 = 0, pts = [];
     s.addEventListener('dragstart', e => e.preventDefault());
     s.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      down = true; moved = false; x0 = lastX = e.clientX; l0 = s.scrollLeft; lastT = performance.now(); v = 0;
+      cancelAnimationFrame(anim);
+      down = true; moved = false; x0 = e.clientX; l0 = s.scrollLeft; pts = [[performance.now(), e.clientX]];
     });
     addEventListener('pointermove', e => {
       if (!down) return;
       const dx = e.clientX - x0;
       if (!moved && Math.abs(dx) > 5) { moved = true; s.classList.add('drag'); }
       if (!moved) return;
-      const now = performance.now(); v = (e.clientX - lastX) / Math.max(1, now - lastT); lastX = e.clientX; lastT = now;
+      const now = performance.now(); pts.push([now, e.clientX]); while (pts.length > 2 && now - pts[0][0] > 100) pts.shift();
       s.scrollLeft = l0 - dx;
     });
     addEventListener('pointerup', () => {
       if (!down) return; down = false;
       if (!moved) return;
-      const target = s.scrollLeft - v * 260, w = step();
-      s.classList.remove('drag');
-      s.scrollTo({ left: Math.round(target / w) * w, behavior: 'smooth' });
+      // 손을 놓기 직전 0.1초 동안의 속도로 관성을 계산
+      const [ta, xa] = pts[0], [tb, xb] = pts[pts.length - 1];
+      const v = performance.now() - tb > 80 ? 0 : (xb - xa) / Math.max(16, tb - ta);
+      const w = step(), cur = s.scrollLeft;
+      let target = snapTo(cur - v * 320);
+      // 살짝만 끌어도 끈 방향으로 한 장은 넘어가게
+      const drag = l0 - cur;
+      if (target === snapTo(l0) && Math.abs(drag) > w * .12) target = snapTo(l0) + Math.sign(-drag) * w;
+      glide(target, -v);
     });
     s.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }
